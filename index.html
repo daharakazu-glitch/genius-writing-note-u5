@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="ja" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing Note Unit 5: Must-Try Local Foods</title>
+  <!-- Tailwind CSS Play CDN (Safe loading) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    try {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#f0fdf4',
+                100: '#dcfce7',
+                500: '#10b981',
+                600: '#059669',
+                700: '#047857',
+                800: '#064e3b',
+              }
+            }
+          }
+        }
+      }
+    } catch(e) { console.error("Tailwind configuration bypassed.", e); }
+  </script>
+  <style>
+    /* Absolute Font Visibility Rules */
+    .font-times {
+      font-family: "Times New Roman", Times, Georgia, serif !important;
+      font-weight: bold !important;
+    }
+    .font-japanese {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", sans-serif !important;
+      font-weight: bold !important;
+    }
+    
+    /* Accessible High Contrast Focus Outline */
+    input:focus, textarea:focus {
+      outline: 6px solid #10b981 !important;
+      outline-offset: 4px;
+    }
+
+    /* Oversized custom scrollbar for better touch/mouse access */
+    ::-webkit-scrollbar {
+      width: 16px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .dark ::-webkit-scrollbar-track {
+      background: #111827;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #a7f3d0;
+      border-radius: 8px;
+      border: 3px solid #f1f5f9;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #065f46;
+      border: 3px solid #111827;
+    }
+  </style>
+</head>
+<body class="bg-slate-150 text-slate-955 dark:bg-slate-950 dark:text-slate-50 min-h-full flex flex-col transition-colors duration-200 font-japanese text-2xl md:text-3xl leading-relaxed md:leading-loose">
+
+  <!-- Giant Interactive Confirm Modal (Replaces native blocked confirm) -->
+  <div id="custom-confirm-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center hidden p-6">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 max-w-2xl w-full border-8 border-slate-300 dark:border-slate-800 space-y-6 text-center shadow-2xl">
+      <div class="flex justify-center text-amber-500">
+        <!-- SVG Warning icon -->
+        <svg class="w-20 h-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+      </div>
+      <p id="confirm-modal-text" class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white leading-relaxed"></p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+        <button id="confirm-cancel-btn" class="w-full sm:w-auto px-8 py-4 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 text-slate-800 dark:text-slate-200 rounded-2xl text-xl md:text-2xl font-black transition-all border-2 border-slate-400">キャンセル</button>
+        <button id="confirm-ok-btn" class="w-full sm:w-auto px-10 py-4 bg-red-650 hover:bg-red-700 text-white rounded-2xl text-xl md:text-2xl font-black transition-all shadow-md">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Giant Toast Notification Box (Replaces native blocked alert) -->
+  <div id="custom-toast-box" class="fixed bottom-6 right-6 z-50 transition-all duration-300 transform translate-y-10 opacity-0 pointer-events-none text-xl md:text-2xl font-black px-8 py-5 rounded-2xl shadow-2xl bg-brand-600 text-white">
+    通知メッセージ
+  </div>
+
+  <!-- Giant Accessible Header -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b-8 border-slate-300 dark:border-slate-800 shadow-md">
+    <div class="max-w-4xl mx-auto px-6 py-6 flex flex-col items-center justify-between gap-4">
+      <div class="flex items-center space-x-4 w-full">
+        <div class="bg-brand-600 text-white p-4 rounded-3xl shadow-lg flex-shrink-0">
+          <!-- Inline Book SVG -->
+          <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+        </div>
+        <div>
+          <h1 class="text-3xl md:text-5xl font-black tracking-tight text-slate-955 dark:text-white leading-tight">Writing Note <span class="text-brand-600 dark:text-emerald-400">Unit 5</span></h1>
+          <p class="text-lg md:text-2xl text-slate-600 dark:text-slate-300 font-bold mt-1">Must-Try Local Foods</p>
+        </div>
+      </div>
+
+      <!-- Settings & Progress Bar (Oversized accessibility style) -->
+      <div class="flex items-center justify-between w-full mt-4 bg-slate-200 dark:bg-slate-800 p-4 rounded-2xl border-2 border-slate-300 dark:border-slate-700">
+        <div class="flex items-center space-x-3">
+          <!-- Inline Award SVG -->
+          <svg class="w-8 h-8 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+          <span class="font-black text-lg md:text-2xl">進捗率: <span id="progress-percent" class="text-brand-600 dark:text-emerald-400">0</span>%</span>
+        </div>
+        <button id="theme-toggle" class="p-3 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all border-2 border-slate-350 dark:border-slate-700" title="明るさ切り替え">
+          <!-- Sun SVG -->
+          <svg class="w-8 h-8 block dark:hidden text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+          <!-- Moon SVG -->
+          <svg class="w-8 h-8 hidden dark:block text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container (Single Column Layout for perfect focus) -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-6 py-8 flex flex-col gap-8">
+    
+    <!-- Giant Navigation Cards (1 Column Menu) -->
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-md border-4 border-slate-200 dark:border-slate-800 space-y-3">
+      <p class="text-base md:text-xl font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest px-2">▼ メニューを選択してください</p>
+      <nav class="flex flex-col gap-4">
+        <button id="tab-btn-grammar" onclick="switchTab('grammar')" class="tab-btn flex items-center justify-center space-x-4 py-6 px-6 rounded-2xl text-xl md:text-3xl font-black transition-all border-4 border-brand-500 bg-brand-50 text-brand-900 dark:bg-brand-950/50 dark:text-emerald-300" data-tab="grammar">
+          <!-- Info SVG -->
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span>① 要点文法解説をみる</span>
+        </button>
+        <button id="tab-btn-standard" onclick="switchTab('standard')" class="tab-btn flex items-center justify-between py-6 px-6 rounded-2xl text-xl md:text-3xl font-black transition-all border-4 border-slate-300 dark:border-slate-850 text-slate-755 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-tab="standard">
+          <div class="flex items-center space-x-4">
+            <!-- Edit SVG -->
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+            <span>② Standard (基礎演習)</span>
+          </div>
+          <span id="badge-std" class="bg-slate-200 dark:bg-slate-800 text-sm md:text-xl px-4 py-1.5 rounded-full border border-slate-400 dark:border-slate-600 font-black">0%</span>
+        </button>
+        <button id="tab-btn-advanced" onclick="switchTab('advanced')" class="tab-btn flex items-center justify-between py-6 px-6 rounded-2xl text-xl md:text-3xl font-black transition-all border-4 border-slate-300 dark:border-slate-850 text-slate-755 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-tab="advanced">
+          <div class="flex items-center space-x-4">
+            <!-- Zap SVG -->
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            <span>③ Advanced (発展問題)</span>
+          </div>
+          <span id="badge-adv" class="bg-slate-200 dark:bg-slate-800 text-sm md:text-xl px-4 py-1.5 rounded-full border border-slate-400 dark:border-slate-600 font-black">0%</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Stats Panel -->
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border-4 border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center space-x-4 w-full sm:w-auto">
+        <div class="bg-slate-150 dark:bg-slate-800 px-8 py-4 rounded-2xl text-center flex-1 sm:flex-none border border-slate-300 dark:border-slate-750 shadow-sm">
+          <p class="text-4xl md:text-6xl font-black text-brand-600 dark:text-emerald-400" id="stat-correct">0</p>
+          <p class="text-sm font-bold text-slate-500 mt-1">正解した問題数</p>
+        </div>
+        <div class="bg-slate-150 dark:bg-slate-800 px-8 py-4 rounded-2xl text-center flex-1 sm:flex-none border border-slate-300 dark:border-slate-750 shadow-sm">
+          <p class="text-4xl md:text-6xl font-black text-slate-600 dark:text-slate-300" id="stat-total">39</p>
+          <p class="text-sm font-bold text-slate-500 mt-1">総設問数</p>
+        </div>
+      </div>
+      <button onclick="requestResetApp()" class="w-full sm:w-auto flex items-center justify-center space-x-2 py-4 px-6 border-2 border-red-300 hover:border-red-400 text-red-650 hover:bg-red-50 dark:border-red-900/50 dark:hover:bg-red-950/20 rounded-2xl text-md md:text-xl font-black transition-all">
+        <!-- Reset SVG -->
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15.07M12 8V4m0 4h4"></path></svg>
+        <span>アプリデータを完全に消去してやり直す</span>
+      </button>
+    </div>
+
+    <!-- Content Sections -->
+    <div class="flex flex-col gap-10">
+      
+      <!-- TAB: GRAMMAR & STUDY -->
+      <section id="tab-grammar" class="tab-content block space-y-8">
+        <div class="bg-gradient-to-r from-brand-600 to-emerald-800 text-white rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
+          <div class="relative z-10 max-w-3xl space-y-4">
+            <span class="bg-white/25 text-white text-sm md:text-xl font-black tracking-widest uppercase px-4 py-2 rounded-full border border-white/30">Unit 5 文法テーマ</span>
+            <h2 class="text-3xl md:text-5xl font-black tracking-tight leading-tight">Must-Try Local Foods</h2>
+            <p class="text-lg md:text-2xl text-brand-100 leading-relaxed font-bold">
+              分詞（現在分詞・過去分詞）、関係代名詞・関係副詞、および不定詞の形容詞的用法を用いた、物事を詳細に説明する表現を学びましょう。
+            </p>
+          </div>
+        </div>
+
+        <h3 class="text-2xl md:text-4xl font-black flex items-center space-x-3 text-slate-900 dark:text-white mt-4">
+          <!-- Book SVG -->
+          <svg class="w-10 h-10 text-brand-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+          <span>要点文法解説 (p.25)</span>
+        </h3>
+        
+        <div class="space-y-8">
+          <!-- Card 1 -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-md border-4 border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex items-center space-x-3 border-b-2 border-slate-100 dark:border-slate-800 pb-3">
+              <span class="bg-emerald-100 text-emerald-900 dark:bg-emerald-955 dark:text-emerald-300 text-md md:text-2xl font-black px-4 py-1.5 rounded-xl">1</span>
+              <h4 class="font-black text-2xl md:text-4xl">分詞（現在分詞と過去分詞）</h4>
+            </div>
+            <p class="text-lg md:text-2xl text-slate-755 dark:text-slate-300 leading-relaxed font-bold">
+              <strong>現在分詞 (doing)</strong>は「〜している」という能動の意味、<strong>過去分詞 (done)</strong>は「〜された」という受動の意味を表し、名詞を前や後ろから修飾します。
+            </p>
+            <div class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl space-y-6 font-times text-2xl md:text-4xl">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  The flowers <span class="text-emerald-600 dark:text-emerald-400 font-black">growing</span> in this garden are all roses.
+                  <p class="text-slate-500 text-base md:text-xl font-sans mt-2">（この庭で育っている花はすべてバラです）</p>
+                </div>
+                <button onclick="speakText('The flowers growing in this garden are all roses.')" class="p-4 bg-white dark:bg-slate-800 hover:bg-slate-150 rounded-2xl shadow border-2 border-slate-300 dark:border-slate-700 transition-all flex items-center justify-center">
+                  <!-- Volume SVG -->
+                  <svg class="w-8 h-8 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                </button>
+              </div>
+              <div class="border-t-2 border-slate-200 dark:border-slate-800 my-4"></div>
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  I cut my finger on the <span class="text-teal-650 dark:text-teal-400 font-black">broken</span> glass.
+                  <p class="text-slate-500 text-base md:text-xl font-sans mt-2">（割れたガラスで指を切った）</p>
+                </div>
+                <button onclick="speakText('I cut my finger on the broken glass.')" class="p-4 bg-white dark:bg-slate-800 hover:bg-slate-150 rounded-2xl shadow border-2 border-slate-300 dark:border-slate-700 transition-all flex items-center justify-center">
+                  <!-- Volume SVG -->
+                  <svg class="w-8 h-8 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-md border-4 border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex items-center space-x-3 border-b-2 border-slate-100 dark:border-slate-800 pb-3">
+              <span class="bg-emerald-100 text-emerald-900 dark:bg-emerald-955 dark:text-emerald-300 text-md md:text-2xl font-black px-4 py-1.5 rounded-xl">2</span>
+              <h4 class="font-black text-2xl md:text-4xl">関係詞（関係代名詞と関係副詞）</h4>
+            </div>
+            <p class="text-lg md:text-2xl text-slate-755 dark:text-slate-300 leading-relaxed font-bold">
+              <strong>関係代名詞 (who, which, that, whose)</strong>や<strong>関係副詞 (where, when, why)</strong>を用いて、先行詞について詳細に説明する節を導きます。
+            </p>
+            <div class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl space-y-6 font-times text-2xl md:text-4xl">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  He is a man <span class="text-blue-600 dark:text-blue-400 font-black">you can trust</span>.
+                  <p class="text-slate-500 text-base md:text-xl font-sans mt-2">（彼は信頼できる人間だ。※関係代名詞の目的格の省略）</p>
+                </div>
+                <button onclick="speakText('He is a man you can trust.')" class="p-4 bg-white dark:bg-slate-800 hover:bg-slate-150 rounded-2xl shadow border-2 border-slate-300 dark:border-slate-700 transition-all flex items-center justify-center">
+                  <!-- Volume SVG -->
+                  <svg class="w-8 h-8 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                </button>
+              </div>
+              <div class="border-t-2 border-slate-200 dark:border-slate-800 my-4"></div>
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  This is the town <span class="text-cyan-600 dark:text-cyan-400 font-black">where</span> I lived for ten years.
+                  <p class="text-slate-500 text-base md:text-xl font-sans mt-2">（ここは私が10年間住んでいた町です）</p>
+                </div>
+                <button onclick="speakText('This is the town where I lived for ten years.')" class="p-4 bg-white dark:bg-slate-800 hover:bg-slate-150 rounded-2xl shadow border-2 border-slate-300 dark:border-slate-700 transition-all flex items-center justify-center">
+                  <!-- Volume SVG -->
+                  <svg class="w-8 h-8 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-md border-4 border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex items-center space-x-3 border-b-2 border-slate-100 dark:border-slate-800 pb-3">
+              <span class="bg-emerald-100 text-emerald-900 dark:bg-emerald-955 dark:text-emerald-300 text-md md:text-2xl font-black px-4 py-1.5 rounded-xl">3</span>
+              <h4 class="font-black text-2xl md:text-4xl">不定詞（形容詞的用法）</h4>
+            </div>
+            <p class="text-lg md:text-2xl text-slate-755 dark:text-slate-300 leading-relaxed font-bold">
+              名詞の直後に<strong>to 不定詞</strong>を置くことで、「〜するための」「〜すべき」という修飾関係を作ります。
+            </p>
+            <div class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl space-y-6 font-times text-2xl md:text-4xl">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  She is not a woman <span class="text-indigo-650 dark:text-indigo-400 font-black">to waste</span> her time.
+                  <p class="text-slate-500 text-base md:text-xl font-sans mt-2">（彼女は時間をむだにするような女性ではない）</p>
+                </div>
+                <button onclick="speakText('She is not a woman to waste her time.')" class="p-4 bg-white dark:bg-slate-800 hover:bg-slate-150 rounded-2xl shadow border-2 border-slate-300 dark:border-slate-700 transition-all flex items-center justify-center">
+                  <!-- Volume SVG -->
+                  <svg class="w-8 h-8 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-brand-50 dark:bg-slate-900 border-4 border-brand-300 dark:border-slate-800 p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 mt-8 shadow-inner font-japanese">
+          <div class="space-y-2">
+            <h4 class="font-black text-2xl md:text-3xl">解説は以上です！演習に進みましょう。</h4>
+            <p class="text-base md:text-xl text-slate-700 dark:text-slate-300 leading-relaxed font-bold">ここからすべての設問で発音練習が可能です。見やすい大画面で展開されます。</p>
+          </div>
+          <button onclick="switchTab('standard')" class="w-full md:w-auto px-8 py-5 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl text-xl md:text-2xl font-black transition-all shadow-md flex items-center justify-center space-x-2 border-2 border-brand-500">
+            <span>基礎演習をはじめましょう</span>
+            <!-- Arrow Right SVG -->
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB: STANDARD EXERCISES -->
+      <section id="tab-standard" class="tab-content hidden space-y-8">
+        
+        <!-- Standard Quick Navigation (1 Column Flow Menu) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-md border-4 border-slate-200 dark:border-slate-800 flex flex-col gap-2 sticky top-28 z-30">
+          <p class="text-sm font-black text-slate-400 dark:text-slate-500 px-2">▼ 各設問へスクロール移動</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="scrollToSection('std-a')" class="px-5 py-3 text-sm md:text-lg font-black rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 transition-all border border-slate-300">A. 語彙(1〜10)</button>
+            <button onclick="scrollToSection('std-b')" class="px-5 py-3 text-sm md:text-lg font-black rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 transition-all border border-slate-300">B. 語句選択(1〜5)</button>
+            <button onclick="scrollToSection('std-c')" class="px-5 py-3 text-sm md:text-lg font-black rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 transition-all border border-slate-300">C. 部分英訳(1〜5)</button>
+            <button onclick="scrollToSection('std-d')" class="px-5 py-3 text-sm md:text-lg font-black rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 transition-all border border-slate-300">D. 並べ替え(1〜6)</button>
+            <button onclick="scrollToSection('std-e')" class="px-5 py-3 text-sm md:text-lg font-black rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 transition-all border border-slate-300">E. 全文英訳(1〜6)</button>
+          </div>
+        </div>
+
+        <!-- Section A -->
+        <div id="std-a" class="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-md border-4 border-slate-200 dark:border-slate-800 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-4 border-slate-100 dark:border-slate-800 pb-4">
+            <h3 class="text-xl md:text-3xl font-black flex items-center space-x-3 text-slate-900 dark:text-white">
+              <span class="bg-brand-600 text-white w-9 h-9 rounded-full flex items-center justify-center text-lg font-black">A</span>
+              <span>次の日本語に対応する語句になるように（　）に英語１語を入れましょう。</span>
+            </h3>
+            <button onclick="checkSectionAnswers('A')" class="w-full md:w-auto px-6 py-3.5 bg-brand-100 hover:bg-brand-200 dark:bg-brand-950 text-brand-700 dark:text-emerald-300 border-2 border-brand-300 dark:border-emerald-850 rounded-xl text-md md:text-xl font-black transition-all shadow-sm">Aのみ答え合わせ</button>
+          </div>
+          <div class="space-y-6">
+            <div id="group-A-1" class="space-y-6"></div>
+            <div id="group-A-2" class="space-y-6"></div>
+          </div>
+        </div>
+
+        <!-- Section B -->
+        <div id="std-b" class="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-md border-4 border-slate-200 dark:border-slate-800 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-4 border-slate-100 dark:border-slate-800 pb-4">
+            <h3 class="text-xl md:text-3xl font-black flex items-center space-x-3 text-slate-900 dark:text-white">
+              <span class="bg-brand-600 text-white w-9 h-9 rounded-full flex items-center justify-center text-lg font-black">B</span>
+              <span>（　）内から適切なものを選んで入力しましょう。</span>
+            </h3>
+            <button onclick="checkSectionAnswers('B')" class="w-full md:w-auto px-6 py-3.5 bg-brand-100 hover:bg-brand-200 dark:bg-brand-950 text-brand-700 dark:text-emerald-300 border-2 border-brand-300 dark:border-emerald-850 rounded-xl text-md md:text-xl font-black transition-all shadow-sm">Bのみ答え合わせ</button>
+          </div>
+          <div class="space-y-8" id="group-B"></div>
+        </div>
+
+        <!-- Section C -->
+        <div id="std-c" class="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-md border-4 border-slate-200 dark:border-slate-800 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-4 border-slate-100 dark:border-slate-800 pb-4">
+            <h3 class="text-xl md:text-3xl font-black flex items-center space-x-3 text-slate-900 dark:text-white">
+              <span class="bg-brand-600 text-white w-9 h-9 rounded-full flex items-center justify-center text-lg font-black">C</span>
+              <span>日本文の意味に合うように英文を完成させましょう。</span>
+            </h3>
+            <button onclick="checkSectionAnswers('C')" class="w-full md:w-auto px-6 py-3.5 bg-brand-100 hover:bg-brand-200 dark:bg-brand-950 text-brand-700 dark:text-emerald-300 border-2 border-brand-300 dark:border-emerald-855 rounded-xl text-md md:text-xl font-black transition-all shadow-sm">Cのみ答え合わせ</button>
+          </div>
+          <div class="space-y-8" id="group-C"></div>
+        </div>
+
+        <!-- Section D -->
+        <div id="std-d" class="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-md border-4 border-slate-200 dark:border-slate-800 space-y-6">
+          <div class="border-b-4 border-slate-100 dark:border-slate-800 pb-4">
+            <h3 class="text-xl md:text-3xl font-black flex items-center space-x-3 text-slate-900 dark:text-white">
+              <span class="bg-brand-600 text-white w-9 h-9 rounded-full flex items-center justify-center text-lg font-black">D</span>
+              <span>正しい順番に語句を並べ替えましょう。</span>
+            </h3>
+            <p class="text-md text-slate-500 dark:text-slate-450 mt-2 leading-relaxed font-bold">
+              単語のボタンを**タップ**すると自動で下の点線に入ります。間違えたら枠線の中を直接タップして消去できます。
+            </p>
+          </div>
+          <div class="space-y-8" id="group-D"></div>
+        </div>
+
+        <!-- Section E -->
+        <div id="std-e" class="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-md border-4 border-slate-200 dark:border-slate-800 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-4 border-slate-100 dark:border-slate-800 pb-4">
+            <h3 class="text-xl md:text-3xl font-black flex items-center space-x-3 text-slate-900 dark:text-white">
+              <span class="bg-brand-600 text-white w-9 h-9 rounded-full flex items-center justify-center text-lg font-black">E</span>
+              <span>与えられた語句を使って、日本語を英語にしましょう。</span>
+            </h3>
+            <button onclick="checkSectionAnswers('E')" class="w-full md:w-auto px-6 py-3.5 bg-brand-100 hover:bg-brand-200 dark:bg-brand-950 text-brand-700 dark:text-emerald-300 border-2 border-brand-300 dark:border-emerald-855 rounded-xl text-md md:text-xl font-black transition-all shadow-sm">Eのみ答え合わせ</button>
+          </div>
+          <div class="space-y-8" id="group-E"></div>
+        </div>
+
+        <!-- Global Check All -->
+        <div class="p-8 bg-emerald-100 dark:bg-slate-900 rounded-3xl border-4 border-emerald-300 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2">
+            <p class="font-black text-xl md:text-3xl text-emerald-950 dark:text-emerald-300">Standard(A〜E)をすべて解き終わりましたか？</p>
+            <p class="text-base md:text-lg text-slate-650 dark:text-slate-400">一括で解答判定を行い、音読・発音練習メニューを完全に表示させます。</p>
+          </div>
+          <button onclick="checkAllStandard()" class="w-full md:w-auto px-10 py-5 bg-brand-600 hover:bg-brand-700 text-white font-black rounded-2xl text-xl md:text-2xl transition-all shadow-lg border-2 border-brand-400">
+            Standardをまとめて答え合わせ
+          </button>
+        </div>
+
+      </section>
+
+      <!-- TAB: ADVANCED EXERCISES -->
+      <section id="tab-advanced" class="tab-content hidden space-y-8">
+        
+        <!-- Section Advanced A -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-md border-4 border-slate-200 dark:border-slate-800 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-4 border-slate-100 dark:border-slate-800 pb-4">
+            <h3 class="text-xl md:text-3xl font-black flex items-center space-x-3 text-slate-900 dark:text-white">
+              <span class="bg-emerald-600 text-white w-9 h-9 rounded-full flex items-center justify-center text-lg font-black">A</span>
+              <span>次の空所に入れるものとして、最も適当なものをタップして選択してください。</span>
+            </h3>
+            <button onclick="checkAdvancedA()" class="w-full md:w-auto px-6 py-3.5 bg-brand-100 hover:bg-brand-200 dark:bg-brand-950 text-brand-700 dark:text-emerald-300 border-2 border-brand-300 dark:border-emerald-855 rounded-xl text-md md:text-xl font-black transition-all shadow-sm">選択問題を答え合わせ</button>
+          </div>
+          <div class="space-y-8" id="group-AdvA"></div>
+        </div>
+
+        <!-- Section Advanced B -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-md border-4 border-slate-200 dark:border-slate-800 space-y-6">
+          <div class="border-b-4 border-slate-100 dark:border-slate-800 pb-4">
+            <h3 class="text-xl md:text-3xl font-black flex items-center space-x-3 text-slate-900 dark:text-white">
+              <span class="bg-emerald-600 text-white w-9 h-9 rounded-full flex items-center justify-center text-lg font-black">B</span>
+              <span>英作文トレーニング (目安50語以上)</span>
+            </h3>
+            <p class="text-base md:text-2xl text-slate-700 dark:text-slate-300 leading-relaxed mt-2 font-bold font-times">
+              Topic: Do you think Japanese people should eat a lot more Japanese food? Give your reasons.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-6">
+            <div class="space-y-6">
+              <p class="text-base md:text-xl text-slate-500 dark:text-slate-400 font-bold leading-relaxed">
+                ▼ 下記の3つの役割（構成）に従って入力し、最後に「合体」ボタンを押してください。
+              </p>
+              
+              <div class="space-y-6">
+                <!-- Box 1 -->
+                <div class="space-y-2">
+                  <label class="block text-md md:text-xl font-black text-slate-800 dark:text-slate-200">
+                    1. Claim (主張)
+                  </label>
+                  <textarea id="essay-claim" rows="2" class="w-full text-xl md:text-2xl font-times p-4 rounded-xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:ring-4 focus:ring-brand-500 outline-none" placeholder="例: I think Japanese people should eat a lot more Japanese food..."></textarea>
+                </div>
+
+                <!-- Box 2 -->
+                <div class="space-y-2">
+                  <label class="block text-md md:text-xl font-black text-slate-800 dark:text-slate-200">
+                    2. Reasons (理由)
+                  </label>
+                  <textarea id="essay-reasons" rows="4" class="w-full text-xl md:text-2xl font-times p-4 rounded-xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:ring-4 focus:ring-brand-500 outline-none" placeholder="例: First, it is very healthy and low in calories. Second..."></textarea>
+                </div>
+
+                <!-- Box 3 -->
+                <div class="space-y-2">
+                  <label class="block text-md md:text-xl font-black text-slate-800 dark:text-slate-200">
+                    3. Conclusion (結論・まとめ)
+                  </label>
+                  <textarea id="essay-conclusion" rows="2" class="w-full text-xl md:text-2xl font-times p-4 rounded-xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:ring-4 focus:ring-brand-500 outline-none" placeholder="例: For these reasons, eating more Japanese food is beneficial for us..."></textarea>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <button onclick="mergeEssay()" class="px-8 py-5 bg-brand-600 hover:bg-brand-700 text-white text-md md:text-xl font-black rounded-2xl transition-all shadow-md border-2 border-brand-500">
+                  すべての入力欄を合体させてエッセイを作る
+                </button>
+                <button onclick="requestClearEssayInputs()" class="px-5 py-4 text-slate-500 hover:text-red-550 font-bold transition-all text-sm md:text-lg">
+                  下書きを消去
+                </button>
+              </div>
+            </div>
+
+            <!-- Integrated Giant Preview -->
+            <div class="bg-slate-200 dark:bg-slate-950 p-6 rounded-3xl border-4 border-slate-300 dark:border-slate-800 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span class="text-md md:text-xl font-black text-slate-700 dark:text-slate-300">完成した英作文のプレビュー (直接編集も可能)</span>
+                <div class="text-sm md:text-xl bg-white dark:bg-slate-850 border-2 border-slate-300 dark:border-slate-700 px-4 py-2 rounded-xl font-times font-black">
+                  語数: <span id="essay-word-count" class="text-brand-600 text-xl md:text-2xl">0</span> 語
+                </div>
+              </div>
+
+              <textarea id="essay-full" class="w-full min-h-[250px] text-xl md:text-2xl font-times p-6 rounded-2xl border-2 border-slate-355 dark:border-slate-700 bg-white dark:bg-slate-900 leading-loose" placeholder="「合体させる」ボタンを押すとここに一つの文章になります..." oninput="countEssayWords()"></textarea>
+
+              <button onclick="copyEssayToClipboard()" class="w-full py-5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-2xl text-md md:text-xl transition-all shadow-xl flex items-center justify-center space-x-3 border-2 border-emerald-550">
+                <!-- Copy SVG -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                <span>完成したエッセイをクリップボードにコピーする</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-slate-900 border-t-8 border-slate-200 dark:border-slate-800 mt-auto py-8">
+    <div class="max-w-4xl mx-auto px-6 text-center text-md md:text-xl text-slate-500 dark:text-slate-400 font-bold">
+      <p>© Genius Writing Note Interactive App - Unit 5. AI-Powered Assistant.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts with strict safety guardrails to ensure rendering under all sandbox environments -->
+  <script>
+    // Global Safe Try-Catch Block
+    try {
+      const appId = 'genius-writing-note-u5';
+
+      // Phrases used for speech synthesis and recognition references
+      const modelEnglishPhrases = {
+        A: {
+          q1: "spicy food lover",
+          q2: "cut back on salty foods",
+          q3: "low-calorie balanced diet",
+          q4: "bake to golden perfection",
+          q5: "grilled chicken on a stick",
+          q6: "boil for one hour with ginger",
+          q7: "stir-fried meat and vegetable dishes",
+          q8: "boil until tender",
+          q9: "be not stewed well",
+          q10: "eat a low-fat breakfast"
+        },
+        B: {
+          q1: "Try Kaisen-don in Sapporo, which is full of seasonal seafood.",
+          q2: "Genghis Khan is a mutton barbecue cooked on a unique shaped pod.",
+          q3: "Utsunomiya in Tochigi is one of the best places to try Japanese fried gyoza dumplings.",
+          q4: "It’s a food court where popular gyoza restaurants gather in one place.",
+          q5: "Okonomiyaki is a Japanese savory pancake containing various ingredients such as pork and cabbage in wheat flour-based batter."
+        },
+        C: {
+          q1: "This is Akita-style hot pot with mashed rice called kiritampo.",
+          q2: "There is always a long line to get a meal in the restaurant.",
+          q3: "There’s a stall in the street whose taiyaki has the perfect combo of dough and sweet paste.",
+          q4: "Kiyosumi Shirakawa is the best area where you can find traditional restaurants.",
+          q5: "Soba dishes come in all varieties including mori soba, ten soba, and so on."
+        },
+        D: {
+          q1: "Hoto is cooked with some vegetables produced in Yamanashi.",
+          q2: "There are three ways to enjoy Hitsumabushi in one serving.",
+          q3: "Obanzai consists of some small plates using local and seasonal ingredients.",
+          q4: "Snow crab, called Matsuba or Echizen Crab, is considered the best with its elegant flavor.",
+          q5: "Each shop has original Sasebo burgers that are different from each other.",
+          q6: "The Kaki no Ha Sushi I ate in Nara had a refreshing sweet-sour flavor."
+        },
+        E: {
+          q1: "The rice produced in Niigata Prefecture is called koshihikari.",
+          q2: "Sukiyaki is a traditional dish served in a pot.",
+          q3: "Tempura is a Japanese food that can be found everywhere.",
+          q4: "Okonomiyaki is a popular meal to prepare at home.",
+          q5: "The city has many soy sauce breweries attracting tourists from all over the world.",
+          q6: "Yu-dofu is a hot pot dish in which tofu is boiled in hot water."
+        },
+        AdvA: {
+          q1: "Hiroshima is the most exciting place I’ve ever lived in.",
+          q2: "Valletta is a city which I really want to pay a visit to.",
+          q3: "She is the person who I think won the Academy Award.",
+          q4: "Athletes using the new ball with cutting-edge technology won the tournament in France.",
+          q5: "We saw people whose car had broken down sitting by the road.",
+          q6: "She lives in the village where she grew up.",
+          q7: "The rubber trees of the forest supply latex that is made into rubber."
+        }
+      };
+
+      const recordedUrls = {};
+      let mediaRecorder = null;
+      let audioChunks = [];
+      let activeRecordKey = null;
+
+      // Safe check for device mic support in Sandbox Iframe
+      let mediaDevicesSupported = false;
+      try {
+        if (navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          mediaDevicesSupported = true;
+        }
+      } catch (err) {
+        console.warn("MediaDevices blocked or not supported in this iframe environment:", err);
+      }
+
+      // Safe check for speech synthesis
+      let speechSupported = false;
+      try {
+        if ('speechSynthesis' in window && window.speechSynthesis) {
+          speechSupported = true;
+        }
+      } catch(err) {
+        console.warn("speechSynthesis blocked:", err);
+      }
+
+      // State representation
+      const state = {
+        standardAnswers: {
+          A: {
+            q1: { value: '', correct: ['spicy', 'hot'] },
+            q2: { value: '', correct: ['salty'] },
+            q3: { value: '', correct: ['low-calorie', 'low-cal'] },
+            q4: { value: '', correct: ['bake'] },
+            q5: { value: '', correct: ['grilled'] },
+            q6: { value: '', correct: ['boil'] },
+            q7: { value: '', correct: ['stir-fried'] },
+            q8: { value: '', correct: ['tender'] },
+            q9: { value: '', correct: ['stewed'] },
+            q10: { value: '', correct: ['low-fat'] }
+          },
+          B: {
+            q1: { value: '', correct: ['which'] },
+            q2: { value: '', correct: ['cooked'] },
+            q3: { value: '', correct: ['to try'] },
+            q4: { value: '', correct: ['where'] },
+            q5: { value: '', correct: ['containing'] }
+          },
+          C: {
+            q1: { value: '', correct: ['called'] },
+            q2_1: { value: '', correct: ['to'] },
+            q2_2: { value: '', correct: ['get', 'have'] },
+            q3: { value: '', correct: ['whose'] },
+            q4: { value: '', correct: ['where'] },
+            q5: { value: '', correct: ['including'] }
+          },
+          D: {
+            q1: { value: [], words: ['cooked', 'Hoto', 'is', 'produced', 'some vegetables', 'with'], correct: 'Hoto is cooked with some vegetables produced' },
+            q2: { value: [], words: ['are', 'enjoy', 'Hitsumabushi', 'there', 'three', 'to', 'ways'], correct: 'There are three ways to enjoy Hitsumabushi' },
+            q3: { value: [], words: ['consists', 'ingredients', 'local and', 'of', 'seasonal', 'some small plates', 'using'], correct: 'consists of some small plates using local and seasonal ingredients' },
+            q4: { value: [], words: ['or Echizen Crab,', 'called', 'considered', 'is', 'Matsuba', 'snow crab,', 'the best'], correct: 'Snow crab, called Matsuba or Echizen Crab, is considered the best' },
+            q5: { value: [], words: ['are', 'different', 'each shop', 'has', 'original', 'Sasebo burgers', 'that'], correct: 'Each shop has original Sasebo burgers that are different' },
+            q6: { value: [], words: ['a refreshing', 'ate', 'had', 'I', 'in', 'the Kaki no Ha Sushi', 'Nara'], correct: 'The Kaki no Ha Sushi I ate in Nara had a refreshing' }
+          },
+          E: {
+            q1: { value: '', correct: ["The rice produced in Niigata Prefecture is called koshihikari.", "The rice produced in Niigata is called koshihikari.", "Rice produced in Niigata Prefecture is called koshihikari."] },
+            q2: { value: '', correct: ["Sukiyaki is a traditional dish served in a pot."] },
+            q3: { value: '', correct: ["Tempura is a Japanese food that can be found everywhere."] },
+            q4: { value: '', correct: ["Okonomiyaki is a popular meal to prepare at home."] },
+            q5: { value: '', correct: ["The city has many soy sauce breweries attracting tourists from all over the world.", "The city has many soy sauce breweries, which attract tourists from all over the world.", "The town has many soy sauce breweries attracting tourists from all over the world.", "The town has many soy sauce breweries, which attract tourists from all over the world."] },
+            q6: { value: '', correct: ["Yu-dofu is a hot pot dish in which tofu is boiled in hot water.", "“Yu-dofu” is a hot pot dish in which tofu is boiled in hot water.", "Yudofu is a hot pot dish in which tofu is boiled in hot water.", "“Yudofu” is a hot pot dish in which tofu is boiled in hot water."] }
+          }
+        },
+        advancedAnswers: {
+          A: {
+            q1: { value: '', correct: '1', options: ['the most exciting place', 'the most excited place', 'as exciting a place as', 'as excited a place as'] },
+            q2: { value: '', correct: '3', options: ['what', 'when', 'which', 'why'] },
+            q3: { value: '', correct: '1', options: ['who', 'whom', 'which', 'what'] },
+            q4: { value: '', correct: '3', options: ['used', 'are used', 'using', 'are using'] },
+            q5: { value: '', correct: '1', options: ['whose', 'who', 'whoever', 'whomever'] },
+            q6: { value: '', correct: '3', options: ['what', 'when', 'where', 'who'] },
+            q7: { value: '', correct: '1', options: ['is made', 'is making', 'made', 'making'] }
+          }
+        },
+        results: {
+          A: {}, B: {}, C: {}, D: {}, E: {}, AdvA: {}
+        }
+      };
+
+      // App Initialization wrapper
+      window.onload = function() {
+        try {
+          initTheme();
+        } catch(e) { console.error("Theme setup failed:", e); }
+
+        try {
+          renderQuestions();
+        } catch(e) { console.error("Rendering failed:", e); }
+
+        try {
+          loadProgress();
+        } catch(e) { console.error("Progress loading failed:", e); }
+
+        try {
+          countEssayWords();
+        } catch(e) { console.error("Count essay failed:", e); }
+      };
+
+      // Custom safe toast manager to avoid blockable alerts in Sandbox
+      function showMessage(text) {
+        const toast = document.getElementById('custom-toast-box');
+        if (!toast) return;
+        toast.innerText = text;
+        toast.className = "fixed bottom-6 right-6 z-50 bg-brand-600 text-white px-8 py-5 rounded-2xl shadow-2xl text-xl md:text-2xl font-black transition-all duration-300 transform translate-y-0 opacity-100";
+        setTimeout(() => {
+          toast.className = "fixed bottom-6 right-6 z-50 transition-all duration-300 transform translate-y-10 opacity-0 pointer-events-none text-xl md:text-2xl font-black px-8 py-5 rounded-2xl shadow-2xl bg-brand-600 text-white";
+        }, 4000);
+      }
+
+      // Custom safe modal manager to avoid blockable confirms in Sandbox
+      let activeConfirmCallback = null;
+      function showConfirm(text, callback) {
+        const modal = document.getElementById('custom-confirm-modal');
+        const modalText = document.getElementById('confirm-modal-text');
+        if (!modal || !modalText) return;
+
+        modalText.innerText = text;
+        activeConfirmCallback = callback;
+        modal.classList.remove('hidden');
+      }
+
+      // DOM event mapping for modals
+      window.addEventListener('DOMContentLoaded', () => {
+        const cancelBtn = document.getElementById('confirm-cancel-btn');
+        const okBtn = document.getElementById('confirm-ok-btn');
+        const modal = document.getElementById('custom-confirm-modal');
+
+        if (cancelBtn) {
+          cancelBtn.addEventListener('click', () => {
+            if (modal) modal.classList.add('hidden');
+            activeConfirmCallback = null;
+          });
+        }
+        if (okBtn) {
+          okBtn.addEventListener('click', () => {
+            if (modal) modal.classList.add('hidden');
+            if (activeConfirmCallback) {
+              try {
+                activeConfirmCallback();
+              } catch(e) { console.error("Callback error", e); }
+            }
+            activeConfirmCallback = null;
+          });
+        }
+      });
+
+      // Light/Dark Theme Switcher
+      function initTheme() {
+        const themeToggle = document.getElementById('theme-toggle');
+        if (!themeToggle) return;
+
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+          document.documentElement.classList.toggle('dark');
+          localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+      }
+
+      // Tab selector controller
+      function switchTab(tabId) {
+        try {
+          document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+          const target = document.getElementById(`tab-${tabId}`);
+          if (target) target.classList.remove('hidden');
+
+          document.querySelectorAll('.tab-btn').forEach(btn => {
+            if (btn.getAttribute('data-tab') === tabId) {
+              btn.className = "tab-btn flex items-center justify-center space-x-4 py-6 px-6 rounded-2xl text-xl md:text-3xl font-black transition-all border-4 border-brand-500 bg-brand-50 text-brand-900 dark:bg-brand-950/50 dark:text-emerald-300";
+            } else {
+              btn.className = "tab-btn flex items-center justify-between py-6 px-6 rounded-2xl text-xl md:text-3xl font-black transition-all border-4 border-slate-300 dark:border-slate-800 text-slate-755 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+            }
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch(e) {
+          console.error("Tab switching error:", e);
+        }
+      }
+
+      // Scroll navigation anchor
+      function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // Clean compare function for robust grading
+      function cleanCompare(str1, str2) {
+        const clean = s => s.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()""'']/g,"").replace(/\s+/g, ' ').trim();
+        return clean(str1) === clean(str2);
+      }
+
+      // Text to speech activation
+      function speakText(text) {
+        try {
+          if (speechSupported) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.85; // Highly readable speech rate
+            window.speechSynthesis.speak(utterance);
+          } else {
+            showMessage("このブラウザ環境では音声合成再生がサポートされていません。");
+          }
+        } catch(e) {
+          console.error("TTS playback error:", e);
+        }
+      }
+
+      // Voice Practice UI Rendering
+      function getVoicePracticeMarkup(section, qId, textToSpeak) {
+        const key = `${section}-${qId}`;
+        const hasRecord = recordedUrls[key] ? '' : 'disabled';
+        const playBtnClasses = recordedUrls[key] 
+          ? 'bg-emerald-600 text-white hover:bg-emerald-700 border-2 border-emerald-500 shadow-sm'
+          : 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-650 cursor-not-allowed border border-slate-300';
+
+        return `
+          <div class="voice-practice-box mt-4 p-5 bg-emerald-50/60 dark:bg-emerald-950/20 border-2 border-emerald-250 dark:border-emerald-900/50 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 transition-all duration-300">
+            <div class="flex items-center space-x-3 text-emerald-700 dark:text-emerald-400 w-full md:w-auto">
+              <!-- Mic SVG -->
+              <svg class="w-7 h-7 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+              <span class="text-md md:text-xl font-black">発音・音読練習 (TIMES NEW ROMAN)</span>
+            </div>
+            <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+              <button onclick="speakText('${textToSpeak.replace(/'/g, "\\'")}')" class="p-4 bg-white dark:bg-slate-800 hover:bg-slate-150 rounded-2xl shadow border-2 border-slate-300 dark:border-slate-700 text-slate-850 dark:text-slate-200 text-xs md:text-lg font-black flex items-center gap-2 transition" title="お手本の音声を聴く">
+                <!-- Volume SVG -->
+                <svg class="w-5 h-5 text-brand-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                <span>① お手本</span>
+              </button>
+              <button id="rec-btn-${section}-${qId}" onclick="toggleRecord('${section}', '${qId}')" class="p-4 bg-red-50 hover:bg-red-100 dark:bg-red-955/35 dark:hover:bg-red-900/40 text-red-650 dark:text-red-400 text-xs md:text-lg font-black rounded-2xl border-2 border-red-200 dark:border-red-900/50 flex items-center gap-2 transition" title="自分の声を録音">
+                <svg id="rec-icon-${section}-${qId}" class="w-4 h-4 fill-red-600 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span id="rec-text-${section}-${qId}">② 録音する</span>
+              </button>
+              <button id="play-btn-${section}-${qId}" onclick="playRecording('${section}', '${qId}')" ${hasRecord} class="p-4 text-xs md:text-lg font-black rounded-2xl flex items-center gap-2 transition ${playBtnClasses}" title="録音した声を再生">
+                <svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span>③ 再生する</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function showVoicePractice(section, qId) {
+        try {
+          const container = document.getElementById(`voice-practice-${section}-${qId}`);
+          if (!container) return;
+
+          const phrase = modelEnglishPhrases[section]?.[qId];
+          if (!phrase) return;
+
+          container.innerHTML = getVoicePracticeMarkup(section, qId, phrase);
+          container.classList.remove('hidden');
+        } catch(e) {
+          console.error("Failed showing Voice Practice box:", e);
+        }
+      }
+
+      // Record & Audio processing callbacks
+      async function toggleRecord(section, qId) {
+        const key = `${section}-${qId}`;
+        const recBtn = document.getElementById(`rec-btn-${section}-${qId}`);
+        const recIcon = document.getElementById(`rec-icon-${section}-${qId}`);
+        const recText = document.getElementById(`rec-text-${section}-${qId}`);
+
+        if (activeRecordKey === key) {
+          if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+            try {
+              mediaRecorder.stop();
+            } catch(e) { console.error("Recording stop error:", e); }
+          }
+          return;
+        }
+
+        if (activeRecordKey) {
+          showMessage("他の問題で録音中です。まずそちらを停止させてください。");
+          return;
+        }
+
+        try {
+          if (!mediaDevicesSupported) {
+            showMessage("Iframe環境の権限制限により、マイク録音機能がブロックされています。");
+            return;
+          }
+
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          activeRecordKey = key;
+
+          mediaRecorder.ondataavailable = (event) => {
+            if (event.data.size > 0) audioChunks.push(event.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            try {
+              const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+              const audioUrl = URL.createObjectURL(audioBlob);
+              recordedUrls[key] = audioUrl;
+
+              if (recBtn) {
+                recBtn.classList.remove('bg-red-100', 'animate-pulse');
+                recBtn.classList.add('bg-red-50');
+              }
+              if (recIcon) recIcon.className = "w-4 h-4 fill-red-600 text-red-600";
+              if (recText) recText.innerText = "② 録音する";
+
+              const playBtn = document.getElementById(`play-btn-${section}-${qId}`);
+              if (playBtn) {
+                playBtn.disabled = false;
+                playBtn.className = "px-5 py-3.5 text-sm md:text-lg font-black rounded-xl border-2 border-slate-300 dark:border-slate-700 flex items-center gap-2 transition bg-emerald-650 text-white hover:bg-emerald-700";
+              }
+
+              stream.getTracks().forEach(track => track.stop());
+              activeRecordKey = null;
+              saveProgress();
+            } catch(innerErr) {
+              console.error("MediaRecorder cleanup failed:", innerErr);
+            }
+          };
+
+          mediaRecorder.start();
+
+          if (recBtn) {
+            recBtn.classList.remove('bg-red-50');
+            recBtn.classList.add('bg-red-100', 'animate-pulse');
+          }
+          if (recIcon) recIcon.className = "w-4 h-4 text-red-600 fill-red-600 animate-ping";
+          if (recText) recText.innerText = "■ 停止する";
+
+        } catch (err) {
+          console.error("Microphone device issue:", err);
+          showMessage("マイクの使用許可が得られませんでした。Iframe内でのマイクアクセスが制限されています。");
+        }
+      }
+
+      function playRecording(section, qId) {
+        try {
+          const key = `${section}-${qId}`;
+          const url = recordedUrls[key];
+          if (url) {
+            const audio = new Audio(url);
+            audio.play();
+          }
+        } catch(e) {
+          console.error("Audio recording playback error:", e);
+        }
+      }
+
+      // Render items logic
+      function renderQuestions() {
+        // Group A render
+        const groupA1_El = document.getElementById('group-A-1');
+        const groupA2_El = document.getElementById('group-A-2');
+        if (groupA1_El && groupA2_El) {
+          groupA1_El.innerHTML = '';
+          groupA2_El.innerHTML = '';
+
+          const stdAItems = [
+            { id: 'q1', jp: '１．辛い食べ物が好きな人', template: '(spicy) food lover' },
+            { id: 'q2', jp: '２．塩辛い食べ物を控える', template: 'cut back on (salty) foods' },
+            { id: 'q3', jp: '３．低カロリーでバランスの取れた食事', template: '(low-calorie) balanced diet' },
+            { id: 'q4', jp: '４．黄金色に完璧に焼き上がる', template: '(bake) to golden perfection' },
+            { id: 'q5', jp: '５．焼き鳥', template: '(grilled) chicken on a stick' },
+            { id: 'q6', jp: '６．生姜と一緒に１時間煮る', template: '(boil) for one hour with ginger' },
+            { id: 'q7', jp: '７．肉と野菜の炒め物', template: '(stir-fried) meat and vegetable dishes' },
+            { id: 'q8', jp: '８．しんなりするまでゆでる', template: 'boil until (tender)' },
+            { id: 'q9', jp: '９．煮込みが足りない', template: 'be not (stewed) well' },
+            { id: 'q10', jp: '10．脂肪分の少ない朝食を取る', template: 'eat a (low-fat) breakfast' },
+          ];
+
+          stdAItems.forEach((item, index) => {
+            const targetEl = index < 5 ? groupA1_El : groupA2_El;
+            let htmlStr = `<div class="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl space-y-4 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-xl md:text-3xl font-black text-slate-850 dark:text-slate-200">${item.jp}</span>
+                <div id="badge-A-${item.id}"></div>
+              </div>
+              <div class="flex items-center flex-wrap gap-3 text-2xl md:text-4xl font-times pb-3 border-b-2 border-dashed border-slate-200 dark:border-slate-800">`;
+
+            const words = item.template.split(' ');
+            words.forEach(word => {
+              if (word.startsWith('(') && word.endsWith(')')) {
+                htmlStr += `<input type="text" id="input-A-${item.id}" class="px-4 py-2 w-48 text-center border-b-4 border-brand-500 font-bold bg-white dark:bg-slate-950 focus:outline-none focus:border-brand-700 text-brand-600 dark:text-emerald-400 font-times rounded-t-lg shadow-inner" placeholder="?" oninput="onInputChanged('A', '${item.id}')">`;
+              } else {
+                htmlStr += `<span>${word}</span> `;
+              }
+            });
+
+            htmlStr += `</div>
+              <div id="voice-practice-A-${item.id}" class="hidden"></div>
+            </div>`;
+            targetEl.innerHTML += htmlStr;
+          });
+        }
+
+        // Group B render
+        const groupB_El = document.getElementById('group-B');
+        if (groupB_El) {
+          groupB_El.innerHTML = '';
+          const stdBItems = [
+            {
+              id: 'q1',
+              label: 'Try Kaisen-don in Sapporo, (who / which / what) is full of seasonal seafood.',
+              template: 'Try Kaisen-don in Sapporo, (which) is full of seasonal seafood.',
+              num: '１．'
+            },
+            {
+              id: 'q2',
+              label: 'Genghis Khan is a mutton barbecue (cooking / cooked / to cook) on a unique shaped pod.',
+              template: 'Genghis Khan is a mutton barbecue (cooked) on a unique shaped pod.',
+              num: '２．'
+            },
+            {
+              id: 'q3',
+              label: 'Utsunomiya in Tochigi is one of the best places (trying / tried / to try) Japanese fried gyoza dumplings.',
+              template: 'Utsunomiya in Tochigi is one of the best places (to try) Japanese fried gyoza dumplings.',
+              num: '３．'
+            },
+            {
+              id: 'q4',
+              label: 'It’s a food court (which / that / where) popular gyoza restaurants gather in one place.',
+              template: 'It’s a food court (where) popular gyoza restaurants gather in one place.',
+              num: '４．'
+            },
+            {
+              id: 'q5',
+              label: 'Okonomiyaki is a Japanese savory pancake (containing / contained / to contain) various ingredients such as pork and cabbage in wheat flour-based batter.',
+              template: 'Okonomiyaki is a Japanese savory pancake (containing) various ingredients such as pork and cabbage in wheat flour-based batter.',
+              num: '５．'
+            }
+          ];
+
+          stdBItems.forEach(item => {
+            let htmlStr = `<div class="p-6 bg-slate-50 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-3xl space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xl font-black text-emerald-700 dark:text-emerald-400">${item.num} 空所補充選択</span>
+                <div id="badge-B-${item.id}"></div>
+              </div>
+              <div class="space-y-4 font-times text-2xl md:text-3xl leading-relaxed">
+                <div class="bg-white dark:bg-slate-955 p-4 rounded-xl border border-slate-300 dark:border-slate-850 shadow-sm">
+                  <span class="text-slate-500 dark:text-gray-400 font-bold">文の選択肢: ${item.label}</span>
+                </div>
+                <div class="flex items-center flex-wrap gap-2 bg-white dark:bg-slate-950 p-5 rounded-2xl border-2 border-slate-300 dark:border-slate-800 shadow-sm">
+                  <div class="flex items-center flex-wrap gap-3 leading-loose">`;
+
+            item.template.split(' ').forEach(word => {
+              if (word.startsWith('(') && word.endsWith(')')) {
+                htmlStr += `<input type="text" id="input-B-${item.id}" class="px-4 py-2 w-48 text-center border-b-4 border-brand-500 font-bold bg-slate-100 dark:bg-slate-900 focus:outline-none focus:border-brand-700 text-brand-600 dark:text-emerald-400 font-times rounded-t-lg" placeholder="?" oninput="onInputChanged('B', '${item.id}')">`;
+              } else {
+                htmlStr += `<span>${word}</span> `;
+              }
+            });
+
+            htmlStr += `</div></div></div>
+              <div id="voice-practice-B-${item.id}" class="hidden"></div>
+            </div>`;
+            groupB_El.innerHTML += htmlStr;
+          });
+        }
+
+        // Group C render
+        const groupC_El = document.getElementById('group-C');
+        if (groupC_El) {
+          groupC_El.innerHTML = '';
+          const stdCItems = [
+            { id: 'q1', jp: '1．これがご飯を潰したきりたんぽと呼ばれるものを使った秋田の鍋料理です。', trans: 'This is Akita-style hot pot with mashed rice (called) kiritampo.' },
+            { id: 'q2', jp: '2．そのお店での食事を目当てに常に長蛇の列ができている。', trans: 'There is always a long line (to) (get) a meal in the restaurant.' },
+            { id: 'q3', jp: '3．その通りには生地と甘いあんが絶妙に合うたい焼きの屋台がある。', trans: 'There’s a stall in the street (whose) taiyaki has the perfect combo of dough and sweet paste.' },
+            { id: 'q4', jp: '4．清澄白河は伝統的な食事処を見つけるにはもってこいの場所です。', trans: 'Kiyosumi Shirakawa is the best area (where) you can find traditional restaurants.' },
+            { id: 'q5', jp: '5．そば料理にはもり蕎麦や天そばなどを含めありとあらゆる種類があります。', trans: 'Soba dishes come in all varieties (including) mori soba, ten soba, and so on.' }
+          ];
+
+          stdCItems.forEach(item => {
+            let htmlStr = `<div class="p-6 bg-slate-50 dark:bg-slate-900 rounded-xl space-y-4 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-xl md:text-2xl font-bold text-slate-800 dark:text-slate-200 leading-relaxed">${item.jp}</span>
+                <div id="badge-C-${item.id}"></div>
+              </div>
+              <div class="flex items-center flex-wrap gap-3 text-2xl md:text-4xl font-times pb-3 border-b-2 border-dashed border-slate-200 dark:border-slate-800">`;
+
+            let inputCounter = 1;
+            item.trans.split(' ').forEach(word => {
+              if (word.startsWith('(') && word.endsWith(')')) {
+                const inputId = item.id === 'q2' ? `${item.id}_${inputCounter++}` : item.id;
+                htmlStr += `<input type="text" id="input-C-${inputId}" class="px-4 py-2 w-44 text-center border-b-4 border-brand-500 font-bold bg-white dark:bg-slate-955 focus:outline-none focus:border-brand-700 text-brand-600 dark:text-emerald-400 font-times rounded-t-lg shadow-inner" placeholder="?" oninput="onInputChanged('C', '${inputId}')">`;
+              } else {
+                htmlStr += `<span>${word}</span> `;
+              }
+            });
+
+            htmlStr += `</div>
+              <div id="voice-practice-C-${item.id}" class="hidden"></div>
+            </div>`;
+            groupC_El.innerHTML += htmlStr;
+          });
+        }
+
+        // Group D render
+        const groupD_El = document.getElementById('group-D');
+        if (groupD_El) {
+          groupD_El.innerHTML = '';
+          const stdDItems = [
+            { id: 'q1', jp: '１．ほうとうは山梨産の野菜とともに料理されます。', post: 'in Yamanashi.', template: 'cooked / Hoto / is / produced / some vegetables / with' },
+            { id: 'q2', jp: '２．ひつまぶしを味わう方法は１食で３種類あります。', post: 'in one serving.', template: 'are / enjoy / Hitsumabushi / there / three / to / ways' },
+            { id: 'q3', jp: '３．おばんざいは地元でとれた季節の野菜を使った小さな小皿でできています。', post: '.', template: 'consists / ingredients / local and / of / seasonal / some small plates / using' },
+            { id: 'q4', jp: '４．松葉蟹あるいは越前蟹と呼ばれるズワイガニはその豊かな風味から一番だと考えられている。', post: 'with its elegant flavor.', template: 'or Echizen Crab, / called / considered / is / Matsuba / snow crab, / the best' },
+            { id: 'q5', jp: '５．それぞれのお店がお互いに異なる独自の佐世保バーガーを扱っている。', post: 'from each other.', template: 'are / different / each shop / has / original / Sasebo burgers / that' },
+            { id: 'q6', jp: '６．私が奈良で食べた柿の葉寿司は爽やかで甘酸っぱい味がした。', post: 'sweet-sour flavor.', template: 'a refreshing / ate / had / I / in / the Kaki no Ha Sushi / Nara' }
+          ];
+
+          stdDItems.forEach((item) => {
+            const words = [...state.standardAnswers.D[item.id].words].sort(() => Math.random() - 0.5);
+
+            let htmlStr = `<div class="p-6 bg-slate-50 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-3xl space-y-5 shadow-sm">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-xl md:text-2xl font-bold text-slate-800 dark:text-slate-200 leading-relaxed">${item.jp}</span>
+                <div id="badge-D-${item.id}"></div>
+              </div>
+              
+              <div class="flex flex-wrap gap-3 py-3" id="pool-D-${item.id}">`;
+              words.forEach((word) => {
+                htmlStr += `<button onclick="wordClick('D', '${item.id}', '${word.replace(/'/g, "\\'")}', this)" class="px-5 py-3 text-lg md:text-2xl bg-white dark:bg-slate-800 hover:bg-brand-50 border-2 border-slate-300 dark:border-slate-700 hover:border-brand-500 rounded-2xl shadow-sm transition-all font-times font-bold">${word}</button>`;
+              });
+            htmlStr += `</div>
+
+              <div class="p-6 bg-white dark:bg-slate-955 rounded-2xl border-4 border-dashed border-slate-300 dark:border-slate-700 min-h-[80px] flex flex-wrap gap-3 items-center">
+                <span class="text-sm md:text-lg text-slate-400 mr-2 font-bold" id="placeholder-D-${item.id}">上の語句をタップして組み立ててください</span>
+                <div id="workbench-D-${item.id}" class="flex flex-wrap gap-2 text-xl md:text-3xl font-times font-black text-brand-600 dark:text-emerald-400"></div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-base md:text-xl font-times border-b-2 border-dashed border-slate-200 dark:border-slate-800 pb-4">
+                <span class="text-slate-500 dark:text-gray-400 font-bold">文の後半: <span class="text-slate-900 dark:text-slate-100 font-black">${item.post}</span></span>
+                <div class="flex space-x-3 w-full sm:w-auto">
+                   <button onclick="clearSorting('D', '${item.id}')" class="flex-1 sm:flex-none px-6 py-3.5 border-2 border-red-300 hover:border-red-400 text-red-650 hover:bg-red-50 font-bold rounded-xl transition-all">リセット</button>
+                   <button onclick="checkSorting('D', '${item.id}')" class="flex-1 sm:flex-none px-8 py-3.5 bg-brand-600 text-white font-black rounded-xl hover:bg-brand-700 transition-all shadow-md">判定する</button>
+                </div>
+              </div>
+
+              <div id="voice-practice-D-${item.id}" class="hidden"></div>
+            </div>`;
+            groupD_El.innerHTML += htmlStr;
+          });
+        }
+
+        // Group E render
+        const groupE_El = document.getElementById('group-E');
+        if (groupE_El) {
+          groupE_El.innerHTML = '';
+          const stdEItems = [
+            { id: 'q1', jp: '１．新潟県で生産されるお米はコシヒカリと呼ばれる。', cue: '（使用語句: produced, called）', placeholder: 'The rice produced...' },
+            { id: 'q2', jp: '２．すき焼きは鍋で提供される伝統料理です。', cue: '（使用語句: served, pot）', placeholder: 'Sukiyaki is...' },
+            { id: 'q3', jp: '３．天ぷらはどこでも見られる日本食です。', cue: '（使用語句: that, everywhere）', placeholder: 'Tempura is...' },
+            { id: 'q4', jp: '４．お好み焼きは家庭で作られる人気料理です。', cue: '（使用語句: meal, prepare）', placeholder: 'Okonomiyaki is...' },
+            { id: 'q5', jp: '５．その町にはたくさんの醤油醸造所があり，世界中の観光客を魅了している。', cue: '（使用語句: soy sauce breweries, attracting）', placeholder: 'The city has...' },
+            { id: 'q6', jp: '６．湯豆腐は豆腐を湯の中で茹でる熱い鍋料理です。', cue: '（使用語句: pot dish, in which, boiled）', placeholder: '“Yu-dofu” is...' }
+          ];
+
+          stdEItems.forEach(item => {
+            let htmlStr = `<div class="p-6 bg-slate-50 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-3xl space-y-4 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                <div>
+                  <span class="text-xl md:text-2xl font-bold text-slate-800 dark:text-slate-200 block leading-relaxed">${item.jp}</span>
+                  <span class="text-md text-amber-600 dark:text-amber-400 font-black">${item.cue}</span>
+                </div>
+                <div id="badge-E-${item.id}"></div>
+              </div>
+              <div class="space-y-4 border-b-2 border-dashed border-slate-200 dark:border-slate-800 pb-4">
+                <input type="text" id="input-E-${item.id}" class="w-full text-xl md:text-3xl font-times p-4 rounded-xl border-2 border-slate-350 dark:border-slate-700 bg-white dark:bg-slate-950 focus:ring-4 focus:ring-brand-500 outline-none leading-relaxed" placeholder="${item.placeholder}" oninput="onInputChanged('E', '${item.id}')">
+                <div class="flex items-center justify-between">
+                  <button onclick="toggleAnswerHint('E', '${item.id}')" class="text-sm md:text-lg text-slate-500 hover:text-brand-500 font-bold transition-all">解答例を表示 / 非表示</button>
+                  <div class="flex space-x-2">
+                    <button onclick="checkSingleE('${item.id}')" class="px-6 py-3 bg-slate-200 dark:bg-slate-800 text-sm md:text-lg font-bold rounded-xl hover:bg-slate-300 transition-all border border-slate-355">判定</button>
+                  </div>
+                </div>
+                <div id="hint-E-${item.id}" class="hidden p-5 bg-emerald-50/70 dark:bg-emerald-950/20 text-xl md:text-2xl font-times text-emerald-955 dark:text-emerald-350 rounded-2xl border-2 border-emerald-200 dark:border-emerald-900/40">
+                  <p class="font-black font-sans text-md md:text-xl">▼ 解答例:</p>
+                  <ul class="list-disc pl-5 space-y-3 mt-3">`;
+                  state.standardAnswers.E[item.id].correct.forEach(ans => {
+                    htmlStr += `<li class="flex items-center justify-between gap-4 leading-relaxed border-b border-emerald-100 dark:border-emerald-950 pb-2">
+                      <span class="font-bold">${ans}</span>
+                      <button onclick="speakText('${ans.replace(/'/g, "\\'")}')" class="p-2 bg-white dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900 rounded-lg shadow border border-slate-200 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                      </button>
+                    </li>`;
+                  });
+            htmlStr += `</ul></div></div>
+              <div id="voice-practice-E-${item.id}" class="hidden"></div>
+            </div>`;
+            groupE_El.innerHTML += htmlStr;
+          });
+        }
+
+        // Advanced A render
+        const groupAdvA_El = document.getElementById('group-AdvA');
+        if (groupAdvA_El) {
+          groupAdvA_El.innerHTML = '';
+          const advAItems = [
+            { id: 'q1', jp: '１．Hiroshima is (  ) I’ve ever lived in. <span class="text-sm text-slate-500 font-normal">(札幌大学)</span>', trans: 'Hiroshima is the most exciting place I’ve ever lived in.' },
+            { id: 'q2', jp: '２. Valletta is a city (  ) I really want to pay a visit to. <span class="text-sm text-slate-500 font-normal">(駒澤大学)</span>', trans: 'Valletta is a city which I really want to pay a visit to.' },
+            { id: 'q3', jp: '３. She is the person (  ) I think won the Academy Award. <span class="text-sm text-slate-500 font-normal">(札幌大学)</span>', trans: 'She is the person who I think won the Academy Award.' },
+            { id: 'q4', jp: '４．Athletes (  ) the new ball with cutting-edge technology won the tournament in France. <span class="text-sm text-slate-500 font-normal">(昭和女子大学)</span>', trans: 'Athletes using the new ball with cutting-edge technology won the tournament in France.' },
+            { id: 'q5', jp: '５．We saw people (  ) car had broken down sitting by the road. <span class="text-sm text-slate-500 font-normal">(東海大学)</span>', trans: 'We saw people whose car had broken down sitting by the road.' },
+            { id: 'q6', jp: '６．She lives in the village (  ) she grew up. <span class="text-sm text-slate-500 font-normal">(東京理科大学)</span>', trans: 'She lives in the village where she grew up.' },
+            { id: 'q7', jp: '７．The rubber trees of the forest supply latex that (  ) into rubber. <span class="text-sm text-slate-500 font-normal">(東海大学)</span>', trans: 'The rubber trees of the forest supply latex that is made into rubber.' }
+          ];
+
+          advAItems.forEach(item => {
+            let htmlStr = `<div class="p-6 bg-slate-50 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-3xl space-y-5 shadow-sm">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-xl md:text-3xl font-bold font-times text-slate-850 dark:text-slate-100 leading-relaxed block">${item.jp}</span>
+                <div id="badge-AdvA-${item.id}"></div>
+              </div>
+              
+              <div class="grid grid-cols-1 gap-3 text-lg md:text-3xl font-times">`;
+
+              state.advancedAnswers.A[item.id].options.forEach((opt, idx) => {
+                const val = String(idx + 1);
+                htmlStr += `<button onclick="selectOption('${item.id}', '${val}')" id="btn-advA-${item.id}-${val}" class="py-4 px-6 border-2 border-slate-300 dark:border-slate-750 bg-white dark:bg-slate-900 text-left rounded-2xl hover:border-brand-500 font-times font-black transition-all shadow-sm">${opt}</button>`;
+              });
+
+            htmlStr += `</div>
+              <div class="flex items-center justify-between pb-3 border-b border-dashed border-slate-200 dark:border-gray-800 font-sans">
+                <button onclick="speakText('${item.trans.replace(/'/g, "\\'")}')" class="text-sm md:text-xl text-slate-400 hover:text-brand-500 flex items-center space-x-2 font-bold font-sans">
+                  <svg class="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                  <span>例文を聴く</span>
+                </button>
+                <div id="correct-answer-AdvA-${item.id}" class="hidden text-lg md:text-3xl text-brand-600 dark:text-emerald-400 font-black font-times">
+                  正解: ${state.advancedAnswers.A[item.id].options[parseInt(state.advancedAnswers.A[item.id].correct) - 1]}
+                </div>
+              </div>
+              <div id="voice-practice-AdvA-${item.id}" class="hidden"></div>
+            </div>`;
+            groupAdvA_El.innerHTML += htmlStr;
+          });
+        }
+      }
+
+      // Progress Tracker & save states
+      function saveProgress() {
+        try {
+          const progressData = {
+            results: state.results,
+            stdAnswers: state.standardAnswers,
+            advAnswers: state.advancedAnswers,
+            essay: {
+              claim: document.getElementById('essay-claim')?.value || '',
+              reasons: document.getElementById('essay-reasons')?.value || '',
+              conclusion: document.getElementById('essay-conclusion')?.value || '',
+              full: document.getElementById('essay-full')?.value || '',
+            }
+          };
+          localStorage.setItem(`${appId}-progress`, JSON.stringify(progressData));
+        } catch(e) { console.error("Could not save progress:", e); }
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(`${appId}-progress`);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (!data) return;
+
+          state.results = data.results || state.results;
+          
+          if (data.stdAnswers) {
+            ['A', 'B', 'C', 'E'].forEach(sec => {
+              if (data.stdAnswers[sec]) {
+                Object.keys(data.stdAnswers[sec]).forEach(qId => {
+                  state.standardAnswers[sec][qId].value = data.stdAnswers[sec][qId].value;
+                  const input = document.getElementById(`input-${sec}-${qId}`);
+                  if (input) {
+                    input.value = data.stdAnswers[sec][qId].value;
+                  }
+                });
+              }
+            });
+
+            // Restoring D
+            if (data.stdAnswers.D) {
+              Object.keys(data.stdAnswers.D).forEach(qId => {
+                state.standardAnswers.D[qId].value = data.stdAnswers.D[qId].value;
+                const words = data.stdAnswers.D[qId].value;
+                if (words && words.length > 0) {
+                  const workbench = document.getElementById(`workbench-D-${qId}`);
+                  const placeholder = document.getElementById(`placeholder-D-${qId}`);
+                  const pool = document.getElementById(`pool-D-${qId}`);
+                  
+                  if (placeholder) placeholder.classList.add('hidden');
+                  if (workbench) {
+                    workbench.innerHTML = '';
+                    words.forEach(word => {
+                      const tag = document.createElement('span');
+                      tag.className = "px-3 py-1 bg-brand-100 dark:bg-brand-900/30 text-brand-800 dark:text-emerald-350 rounded-xl cursor-pointer transition select-none flex items-center space-x-1.5";
+                      tag.innerHTML = `<span class="font-times font-bold text-base">${word}</span><svg class="w-4 h-4 hover:text-red-550 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                      
+                      const btn = Array.from(pool?.children || []).find(b => b.innerText === word && b.style.display !== 'none');
+                      if (btn) btn.style.display = 'none';
+
+                      tag.addEventListener('click', () => {
+                        tag.remove();
+                        if (btn) btn.style.display = 'inline-block';
+                        if (workbench.children.length === 0 && placeholder) placeholder.classList.remove('hidden');
+                        updateSortingState('D', qId);
+                      });
+
+                      workbench.appendChild(tag);
+                    });
+                  }
+                }
+              });
+            }
+          }
+
+          if (data.advAnswers && data.advAnswers.A) {
+            Object.keys(data.advAnswers.A).forEach(qId => {
+              const val = data.advAnswers.A[qId].value;
+              if (val) {
+                selectOption(qId, val);
+              }
+            });
+          }
+
+          if (data.essay) {
+            if (document.getElementById('essay-claim')) document.getElementById('essay-claim').value = data.essay.claim || '';
+            if (document.getElementById('essay-reasons')) document.getElementById('essay-reasons').value = data.essay.reasons || '';
+            if (document.getElementById('essay-conclusion')) document.getElementById('essay-conclusion').value = data.essay.conclusion || '';
+            if (document.getElementById('essay-full')) document.getElementById('essay-full').value = data.essay.full || '';
+          }
+
+          // Restore badges
+          Object.keys(state.results).forEach(secKey => {
+            Object.keys(state.results[secKey]).forEach(qKey => {
+              const isCorrect = state.results[secKey][qKey];
+              const el = document.getElementById(`badge-${secKey}-${qKey}`);
+              if (el) el.innerHTML = getStatusBadge(isCorrect);
+              showVoicePractice(secKey, qKey);
+            });
+          });
+
+          updateScore();
+        } catch(e) { console.error("Error reading saved progress:", e); }
+      }
+
+      // Essay processing
+      function countEssayWords() {
+        const fullArea = document.getElementById('essay-full');
+        if (!fullArea) return;
+        const text = fullArea.value.trim();
+        const words = text === '' ? 0 : text.split(/\s+/).length;
+        const countBadge = document.getElementById('essay-word-count');
+        if (countBadge) countBadge.innerText = words;
+      }
+
+      function mergeEssay() {
+        const claim = document.getElementById('essay-claim')?.value.trim() || '';
+        const reasons = document.getElementById('essay-reasons')?.value.trim() || '';
+        const conclusion = document.getElementById('essay-conclusion')?.value.trim() || '';
+
+        const fullText = [claim, reasons, conclusion].filter(Boolean).join(' ');
+        const fullArea = document.getElementById('essay-full');
+        if (fullArea) {
+          fullArea.value = fullText;
+          countEssayWords();
+        }
+        saveProgress();
+      }
+
+      function requestClearEssayInputs() {
+        showConfirm("下書きをすべてクリアしますか？", () => {
+          if (document.getElementById('essay-claim')) document.getElementById('essay-claim').value = '';
+          if (document.getElementById('essay-reasons')) document.getElementById('essay-reasons').value = '';
+          if (document.getElementById('essay-conclusion')) document.getElementById('essay-conclusion').value = '';
+          if (document.getElementById('essay-full')) document.getElementById('essay-full').value = '';
+          countEssayWords();
+          saveProgress();
+          showMessage("下書きをクリアしました。");
+        });
+      }
+
+      function copyEssayToClipboard() {
+        const fullArea = document.getElementById('essay-full');
+        if (!fullArea) return;
+        const fullText = fullArea.value.trim();
+        if (!fullText) {
+          showMessage("エッセイが入力されていません。「合体」ボタンを押してください。");
+          return;
+        }
+
+        try {
+          fullArea.select();
+          document.execCommand('copy');
+          showMessage("クリップボードにエッセイをコピーしました！");
+        } catch(err) {
+          console.error("Copy operation failed:", err);
+          showMessage("コピーに失敗しました。直接テキストを選択してコピーしてください。");
+        }
+      }
+
+      // Input changed listener
+      function onInputChanged(section, id) {
+        try {
+          const inputEl = document.getElementById(`input-${section}-${id}`);
+          if (inputEl) {
+            state.standardAnswers[section][id].value = inputEl.value;
+          }
+        } catch(e) { console.error(e); }
+      }
+
+      // Word clicking mechanism for sorting
+      function wordClick(section, qId, word, btnEl) {
+        try {
+          const workbench = document.getElementById(`workbench-${section}-${qId}`);
+          const placeholder = document.getElementById(`placeholder-${section}-${qId}`);
+          
+          if (placeholder) placeholder.classList.add('hidden');
+          if (btnEl) btnEl.style.display = 'none';
+
+          const tag = document.createElement('span');
+          tag.className = "px-3 py-1 bg-brand-100 dark:bg-brand-900/40 text-brand-800 dark:text-emerald-300 rounded-xl cursor-pointer transition select-none flex items-center space-x-1.5";
+          tag.innerHTML = `<span class="font-times font-bold text-base">${word}</span><svg class="w-4 h-4 hover:text-red-550 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+          
+          tag.addEventListener('click', () => {
+            tag.remove();
+            if (btnEl) btnEl.style.display = 'inline-block';
+            if (workbench && workbench.children.length === 0 && placeholder) {
+              placeholder.classList.remove('hidden');
+            }
+            updateSortingState(section, qId);
+          });
+
+          if (workbench) {
+            workbench.appendChild(tag);
+          }
+          updateSortingState(section, qId);
+        } catch(e) { console.error(e); }
+      }
+
+      // Clear sorting bench
+      function clearSorting(section, qId) {
+        try {
+          const workbench = document.getElementById(`workbench-${section}-${qId}`);
+          const placeholder = document.getElementById(`placeholder-${section}-${qId}`);
+          const pool = document.getElementById('pool-' + section + '-' + qId);
+
+          if (workbench) workbench.innerHTML = '';
+          if (placeholder) placeholder.classList.remove('hidden');
+
+          if (pool) {
+            Array.from(pool.children).forEach(btn => {
+              btn.style.display = 'inline-block';
+            });
+          }
+
+          state.standardAnswers[section][qId].value = [];
+          updateScore();
+        } catch(e) { console.error(e); }
+      }
+
+      // Extract current sequence from sorting workbench
+      function updateSortingState(section, qId) {
+        try {
+          const workbench = document.getElementById(`workbench-${section}-${qId}`);
+          const words = [];
+          if (workbench) {
+            Array.from(workbench.children).forEach(child => {
+              const textSpan = child.querySelector('span');
+              if (textSpan) words.push(textSpan.innerText);
+            });
+          }
+          state.standardAnswers[section][qId].value = words;
+        } catch(e) { console.error(e); }
+      }
+
+      // Toggle Answer Hints
+      function toggleAnswerHint(section, id) {
+        try {
+          const hint = document.getElementById(`hint-${section}-${id}`);
+          if (hint) hint.classList.toggle('hidden');
+        } catch(e) { console.error(e); }
+      }
+
+      // Section Checking & Grading
+      function getStatusBadge(isCorrect) {
+        return isCorrect 
+          ? `<span class="flex items-center space-x-1 text-emerald-600 font-extrabold text-lg"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <span>正解</span></span>`
+          : `<span class="flex items-center space-x-1 text-rose-500 font-extrabold text-lg"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> <span>不正解</span></span>`;
+      }
+
+      function checkSectionAnswers(section) {
+        try {
+          if (section === 'A') {
+            const qIds = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'];
+            qIds.forEach(qId => {
+              const val = (state.standardAnswers.A[qId].value || '').trim();
+              const correct = state.standardAnswers.A[qId].correct.some(opt => cleanCompare(val, opt));
+              state.results.A[qId] = correct;
+              const badge = document.getElementById(`badge-A-${qId}`);
+              if (badge) badge.innerHTML = getStatusBadge(correct);
+              showVoicePractice('A', qId);
+            });
+          } else if (section === 'B') {
+            const qIds = ['q1', 'q2', 'q3', 'q4', 'q5'];
+            qIds.forEach(qId => {
+              const val = (state.standardAnswers.B[qId].value || '').trim();
+              const correct = state.standardAnswers.B[qId].correct.some(opt => cleanCompare(val, opt));
+              state.results.B[qId] = correct;
+              const badge = document.getElementById(`badge-B-${qId}`);
+              if (badge) badge.innerHTML = getStatusBadge(correct);
+              showVoicePractice('B', qId);
+            });
+          } else if (section === 'C') {
+            const qIds = ['q1', 'q2', 'q3', 'q4', 'q5'];
+            qIds.forEach(qId => {
+              let correct = true;
+              if (qId === 'q2') {
+                const p1 = (state.standardAnswers.C['q2_1'].value || '').trim();
+                const p2 = (state.standardAnswers.C['q2_2'].value || '').trim();
+                const p1Correct = state.standardAnswers.C['q2_1'].correct.some(opt => cleanCompare(p1, opt));
+                const p2Correct = state.standardAnswers.C['q2_2'].correct.some(opt => cleanCompare(p2, opt));
+                correct = p1Correct && p2Correct;
+              } else {
+                const val = (state.standardAnswers.C[qId].value || '').trim();
+                correct = state.standardAnswers.C[qId].correct.some(opt => cleanCompare(val, opt));
+              }
+              state.results.C[qId] = correct;
+              const badge = document.getElementById(`badge-C-${qId}`);
+              if (badge) badge.innerHTML = getStatusBadge(correct);
+              showVoicePractice('C', qId);
+            });
+          } else if (section === 'E') {
+            const qIds = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
+            qIds.forEach(qId => {
+              checkSingleE(qId);
+            });
+          }
+
+          updateScore();
+          showMessage("解答を判定しました！");
+        } catch(e) { console.error(e); }
+      }
+
+      // Individual Sorting check
+      function checkSorting(section, qId) {
+        try {
+          const userSeq = state.standardAnswers[section][qId].value.join(' ');
+          const target = state.standardAnswers[section][qId].correct;
+          
+          const correct = cleanCompare(userSeq, target);
+          state.results[section][qId] = correct;
+          const badge = document.getElementById(`badge-${section}-${qId}`);
+          if (badge) badge.innerHTML = getStatusBadge(correct);
+          
+          showVoicePractice(section, qId);
+          updateScore();
+        } catch(e) { console.error(e); }
+      }
+
+      // Individual E Check
+      function checkSingleE(qId) {
+        try {
+          const userVal = (state.standardAnswers.E[qId].value || '').trim();
+          let correct = false;
+
+          state.standardAnswers.E[qId].correct.forEach(target => {
+            if (cleanCompare(userVal, target)) {
+              correct = true;
+            }
+          });
+
+          state.results.E[qId] = correct;
+          const badge = document.getElementById(`badge-E-${qId}`);
+          if (badge) badge.innerHTML = getStatusBadge(correct);
+          showVoicePractice('E', qId);
+          updateScore();
+        } catch(e) { console.error(e); }
+      }
+
+      // Advanced Select Option
+      function selectOption(qId, val) {
+        try {
+          state.advancedAnswers.A[qId].value = val;
+          
+          state.advancedAnswers.A[qId].options.forEach((_, idx) => {
+            const optVal = String(idx + 1);
+            const btn = document.getElementById(`btn-advA-${qId}-${optVal}`);
+            if (btn) {
+              if (optVal === val) {
+                btn.className = "py-4 px-6 border-4 border-brand-500 bg-brand-50 dark:bg-brand-950/40 dark:border-emerald-500 text-left rounded-2xl font-times font-black transition-all shadow-md text-brand-700 dark:text-emerald-300";
+              } else {
+                btn.className = "py-4 px-6 border-2 border-slate-300 dark:border-slate-750 bg-white dark:bg-slate-900 text-left rounded-2xl hover:border-brand-500 font-times font-black transition-all shadow-sm";
+              }
+            }
+          });
+          saveProgress();
+        } catch(e) { console.error(e); }
+      }
+
+      // Advanced A Grade
+      function checkAdvancedA() {
+        try {
+          const qIds = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7'];
+          qIds.forEach(qId => {
+            const userVal = state.advancedAnswers.A[qId].value;
+            const correctVal = state.advancedAnswers.A[qId].correct;
+            const isCorrect = userVal === correctVal;
+
+            state.results.AdvA[qId] = isCorrect;
+            const badge = document.getElementById(`badge-AdvA-${qId}`);
+            if (badge) badge.innerHTML = getStatusBadge(isCorrect);
+            
+            const correctInfo = document.getElementById(`correct-answer-AdvA-${qId}`);
+            if (correctInfo) {
+              if (!isCorrect) {
+                correctInfo.classList.remove('hidden');
+              } else {
+                correctInfo.classList.add('hidden');
+              }
+            }
+
+            showVoicePractice('AdvA', qId);
+          });
+          updateScore();
+          showMessage("答え合わせを行いました。発音練習もしてみましょう！");
+        } catch(e) { console.error(e); }
+      }
+
+      // Grade All Standard Questions at Once
+      function checkAllStandard() {
+        try {
+          checkSectionAnswers('A');
+          checkSectionAnswers('B');
+          checkSectionAnswers('C');
+          
+          ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'].forEach(qId => {
+            checkSorting('D', qId);
+          });
+
+          checkSectionAnswers('E');
+          showMessage("すべての基礎問題の答え合わせが完了しました！");
+        } catch(e) { console.error(e); }
+      }
+
+      // Calculate score & update progress indicators
+      function updateScore() {
+        try {
+          let correctCount = 0;
+          let totalQuestions = 39; // A(10) + B(5) + C(5) + D(6) + E(6) + AdvA(7) = 39
+
+          Object.keys(state.results).forEach(secKey => {
+            Object.keys(state.results[secKey]).forEach(qKey => {
+              if (state.results[secKey][qKey] === true) {
+                correctCount++;
+              }
+            });
+          });
+
+          const statEl = document.getElementById('stat-correct');
+          if (statEl) statEl.innerText = correctCount;
+          
+          const overallPercent = Math.round((correctCount / totalQuestions) * 100);
+          const progressPercentEl = document.getElementById('progress-percent');
+          if (progressPercentEl) progressPercentEl.innerText = overallPercent;
+
+          const badgeStdEl = document.getElementById('badge-std');
+          if (badgeStdEl) {
+            const stdCorrect = ['A', 'B', 'C', 'D', 'E'].reduce((acc, current) => {
+              return acc + Object.values(state.results[current]).filter(Boolean).length;
+            }, 0);
+            const stdPercent = Math.round((stdCorrect / 32) * 100); // std total: A(10)+B(5)+C(5)+D(6)+E(6) = 32
+            badgeStdEl.innerText = `${stdPercent}%`;
+          }
+
+          const badgeAdvEl = document.getElementById('badge-adv');
+          if (badgeAdvEl) {
+            const advCorrect = Object.values(state.results.AdvA).filter(Boolean).length;
+            const advPercent = Math.round((advCorrect / 7) * 100);
+            badgeAdvEl.innerText = `${advPercent}%`;
+          }
+
+          saveProgress();
+        } catch(e) { console.error(e); }
+      }
+
+      function resetApp() {
+        showConfirm("データを完全にリセットして最初からやり直しますか？", () => {
+          localStorage.removeItem(`${appId}-progress`);
+          window.location.reload();
+        });
+      }
+
+      // Global Expose
+      window.switchTab = switchTab;
+      window.scrollToSection = scrollToSection;
+      window.speakText = speakText;
+      window.toggleRecord = toggleRecord;
+      window.playRecording = playRecording;
+      window.checkSectionAnswers = checkSectionAnswers;
+      window.checkSorting = checkSorting;
+      window.clearSorting = clearSorting;
+      window.wordClick = wordClick;
+      window.toggleAnswerHint = toggleAnswerHint;
+      window.selectOption = selectOption;
+      window.checkAdvancedA = checkAdvancedA;
+      window.checkAllStandard = checkAllStandard;
+      window.mergeEssay = mergeEssay;
+      window.clearEssayInputs = requestClearEssayInputs;
+      window.copyEssayToClipboard = copyEssayToClipboard;
+      window.countEssayWords = countEssayWords;
+      window.requestResetApp = resetApp;
+
+    } catch(globalError) {
+      console.error("Critical program setup failure:", globalError);
+    }
+  </script>
+</body>
+</html>
