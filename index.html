@@ -473,6 +473,27 @@
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                 <span>完成したエッセイをクリップボードにコピーする</span>
               </button>
+
+              <!-- Model Essay Drawer -->
+              <div class="mt-6 pt-6 border-t-4 border-slate-300 dark:border-slate-800">
+                <button onclick="toggleAnswerHint('AdvB', 'model')" class="w-full py-5 bg-brand-100 hover:bg-brand-200 dark:bg-brand-950 text-brand-700 dark:text-emerald-350 font-black rounded-2xl text-md md:text-xl transition-all border-2 border-brand-300 dark:border-brand-900 shadow-md">
+                  模範解答例を表示
+                </button>
+                <div id="hint-AdvB-model" class="hidden mt-4 p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 space-y-4 font-times text-xl md:text-2xl leading-relaxed">
+                  <div>
+                    <p class="font-sans font-black text-slate-500 dark:text-slate-400">1. Claim (主張)</p>
+                    <p class="font-bold text-slate-800 dark:text-slate-200 mt-1">I think Japanese people should eat a lot more Japanese food. There are three reasons why I think so.</p>
+                  </div>
+                  <div class="border-t border-slate-200 dark:border-slate-800 pt-3">
+                    <p class="font-sans font-black text-slate-500 dark:text-slate-400">2. Reasons (理由)</p>
+                    <p class="font-bold text-slate-800 dark:text-slate-200 mt-1">First, Japanese food is said to be healthy and low in calories. The second reason is that a lot of imported foods contain preservatives and other chemicals. The third reason is the economy. By growing and consuming food produced in Japan, we can protect our food industry and our culture.</p>
+                  </div>
+                  <div class="border-t border-slate-200 dark:border-slate-800 pt-3">
+                    <p class="font-sans font-black text-slate-500 dark:text-slate-400">3. Conclusion (結論・まとめ)</p>
+                    <p class="font-bold text-slate-800 dark:text-slate-200 mt-1">For these reasons, we should eat a lot more Japanese food for both ourselves and our country.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -760,6 +781,25 @@
             window.speechSynthesis.cancel();
             const utterance = new SpeechSynthesisUtterance(text);
             utterance.lang = 'en-US';
+            
+            // Choose the most natural English voice
+            const voices = window.speechSynthesis.getVoices();
+            if (voices && voices.length > 0) {
+              const enVoices = voices.filter(v => v.lang.toLowerCase().replace('_', '-').startsWith('en'));
+              if (enVoices.length > 0) {
+                let bestVoice = enVoices.find(v => v.name.toLowerCase().includes('google') && (v.lang.includes('US') || v.lang.includes('us')));
+                if (!bestVoice) bestVoice = enVoices.find(v => v.name.toLowerCase().includes('premium'));
+                if (!bestVoice) bestVoice = enVoices.find(v => v.name.includes('Samantha'));
+                if (!bestVoice) bestVoice = enVoices.find(v => v.name.includes('Alex'));
+                if (!bestVoice) bestVoice = enVoices.find(v => v.lang.includes('US') || v.lang.includes('us'));
+                if (!bestVoice) bestVoice = enVoices[0];
+                
+                if (bestVoice) {
+                  utterance.voice = bestVoice;
+                }
+              }
+            }
+            
             utterance.rate = 0.85; // Highly readable speech rate
             window.speechSynthesis.speak(utterance);
           } else {
@@ -951,6 +991,13 @@
             });
 
             htmlStr += `</div>
+              <div class="flex items-center justify-between mt-2">
+                <button onclick="toggleAnswerHint('A', '${item.id}')" class="text-sm md:text-lg text-slate-500 hover:text-brand-500 font-bold transition-all">解答を表示</button>
+              </div>
+              <div id="hint-A-${item.id}" class="hidden p-5 bg-brand-50/50 dark:bg-brand-950/20 text-xl md:text-2xl font-times text-brand-900 dark:text-emerald-300 rounded-2xl border-2 border-brand-200 dark:border-brand-900/50 mt-3">
+                <p class="font-black font-sans text-md md:text-xl text-slate-700 dark:text-slate-350">▼ 正解:</p>
+                <p class="font-bold mt-2 font-times">${getFormattedAnswer('A', item.id)}</p>
+              </div>
               <div id="voice-practice-A-${item.id}" class="hidden"></div>
             </div>`;
             targetEl.innerHTML += htmlStr;
@@ -1016,6 +1063,13 @@
             });
 
             htmlStr += `</div></div></div>
+              <div class="flex items-center justify-between mt-2">
+                <button onclick="toggleAnswerHint('B', '${item.id}')" class="text-sm md:text-lg text-slate-500 hover:text-brand-500 font-bold transition-all">解答を表示</button>
+              </div>
+              <div id="hint-B-${item.id}" class="hidden p-5 bg-brand-50/50 dark:bg-brand-950/20 text-xl md:text-2xl font-times text-brand-900 dark:text-emerald-300 rounded-2xl border-2 border-brand-200 dark:border-brand-900/50 mt-3">
+                <p class="font-black font-sans text-md md:text-xl text-slate-700 dark:text-slate-350">▼ 正解:</p>
+                <p class="font-bold mt-2 font-times">${getFormattedAnswer('B', item.id)}</p>
+              </div>
               <div id="voice-practice-B-${item.id}" class="hidden"></div>
             </div>`;
             groupB_El.innerHTML += htmlStr;
@@ -1053,6 +1107,13 @@
             });
 
             htmlStr += `</div>
+              <div class="flex items-center justify-between mt-2">
+                <button onclick="toggleAnswerHint('C', '${item.id}')" class="text-sm md:text-lg text-slate-500 hover:text-brand-500 font-bold transition-all">解答を表示</button>
+              </div>
+              <div id="hint-C-${item.id}" class="hidden p-5 bg-brand-50/50 dark:bg-brand-950/20 text-xl md:text-2xl font-times text-brand-900 dark:text-emerald-300 rounded-2xl border-2 border-brand-200 dark:border-brand-900/50 mt-3">
+                <p class="font-black font-sans text-md md:text-xl text-slate-700 dark:text-slate-350">▼ 正解:</p>
+                <p class="font-bold mt-2 font-times">${getFormattedAnswer('C', item.id)}</p>
+              </div>
               <div id="voice-practice-C-${item.id}" class="hidden"></div>
             </div>`;
             groupC_El.innerHTML += htmlStr;
@@ -1095,11 +1156,15 @@
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-base md:text-xl font-times border-b-2 border-dashed border-slate-200 dark:border-slate-800 pb-4">
                 <span class="text-slate-500 dark:text-gray-400 font-bold">文の後半: <span class="text-slate-900 dark:text-slate-100 font-black">${item.post}</span></span>
                 <div class="flex space-x-3 w-full sm:w-auto">
+                   <button onclick="toggleAnswerHint('D', '${item.id}')" class="text-sm md:text-lg text-slate-500 hover:text-brand-500 font-bold transition-all">解答を表示</button>
                    <button onclick="clearSorting('D', '${item.id}')" class="flex-1 sm:flex-none px-6 py-3.5 border-2 border-red-300 hover:border-red-400 text-red-650 hover:bg-red-50 font-bold rounded-xl transition-all">リセット</button>
                    <button onclick="checkSorting('D', '${item.id}')" class="flex-1 sm:flex-none px-8 py-3.5 bg-brand-600 text-white font-black rounded-xl hover:bg-brand-700 transition-all shadow-md">判定する</button>
                 </div>
               </div>
-
+              <div id="hint-D-${item.id}" class="hidden p-5 bg-brand-50/50 dark:bg-brand-950/20 text-xl md:text-2xl font-times text-brand-900 dark:text-emerald-300 rounded-2xl border-2 border-brand-200 dark:border-brand-900/50 mt-3">
+                <p class="font-black font-sans text-md md:text-xl text-slate-700 dark:text-slate-350">▼ 正解:</p>
+                <p class="font-bold mt-2 font-times">${(getFormattedAnswer('D', item.id) + ' ' + item.post).replace(/\s+\./g, '.')}</p>
+              </div>
               <div id="voice-practice-D-${item.id}" class="hidden"></div>
             </div>`;
             groupD_El.innerHTML += htmlStr;
@@ -1131,7 +1196,7 @@
               <div class="space-y-4 border-b-2 border-dashed border-slate-200 dark:border-slate-800 pb-4">
                 <input type="text" id="input-E-${item.id}" class="w-full text-xl md:text-3xl font-times p-4 rounded-xl border-2 border-slate-350 dark:border-slate-700 bg-white dark:bg-slate-950 focus:ring-4 focus:ring-brand-500 outline-none leading-relaxed" placeholder="${item.placeholder}" oninput="onInputChanged('E', '${item.id}')">
                 <div class="flex items-center justify-between">
-                  <button onclick="toggleAnswerHint('E', '${item.id}')" class="text-sm md:text-lg text-slate-500 hover:text-brand-500 font-bold transition-all">解答例を表示 / 非表示</button>
+                  <button onclick="toggleAnswerHint('E', '${item.id}')" class="text-sm md:text-lg text-slate-500 hover:text-brand-500 font-bold transition-all">解答例を表示</button>
                   <div class="flex space-x-2">
                     <button onclick="checkSingleE('${item.id}')" class="px-6 py-3 bg-slate-200 dark:bg-slate-800 text-sm md:text-lg font-bold rounded-xl hover:bg-slate-300 transition-all border border-slate-355">判定</button>
                   </div>
@@ -1188,9 +1253,16 @@
                   <svg class="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
                   <span>例文を聴く</span>
                 </button>
-                <div id="correct-answer-AdvA-${item.id}" class="hidden text-lg md:text-3xl text-brand-600 dark:text-emerald-400 font-black font-times">
-                  正解: ${state.advancedAnswers.A[item.id].options[parseInt(state.advancedAnswers.A[item.id].correct) - 1]}
+                <div class="flex items-center space-x-4">
+                  <button onclick="toggleAnswerHint('AdvA', '${item.id}')" class="text-sm md:text-lg text-slate-500 hover:text-brand-500 font-bold transition-all">解答を表示</button>
+                  <div id="correct-answer-AdvA-${item.id}" class="hidden text-lg md:text-3xl text-brand-600 dark:text-emerald-400 font-black font-times">
+                    正解: ${state.advancedAnswers.A[item.id].options[parseInt(state.advancedAnswers.A[item.id].correct) - 1]}
+                  </div>
                 </div>
+              </div>
+              <div id="hint-AdvA-${item.id}" class="hidden p-5 bg-brand-50/50 dark:bg-brand-950/20 text-xl md:text-2xl font-times text-brand-900 dark:text-emerald-300 rounded-2xl border-2 border-brand-200 dark:border-brand-900/50 mt-3">
+                <p class="font-black font-sans text-md md:text-xl text-slate-700 dark:text-slate-350">▼ 正解:</p>
+                <p class="font-bold mt-2 font-times">${getFormattedAnswer('AdvA', item.id)}</p>
               </div>
               <div id="voice-practice-AdvA-${item.id}" class="hidden"></div>
             </div>`;
@@ -1439,8 +1511,275 @@
       function toggleAnswerHint(section, id) {
         try {
           const hint = document.getElementById(`hint-${section}-${id}`);
-          if (hint) hint.classList.toggle('hidden');
+          if (hint) {
+            hint.classList.toggle('hidden');
+            const isShowing = !hint.classList.contains('hidden');
+            
+            // Find toggle button and update text
+            const btn = hint.parentElement.querySelector(`button[onclick*="toggleAnswerHint"]`);
+            if (btn) {
+              let showText = '解答を表示';
+              let hideText = '解答を非表示';
+              if (section === 'AdvB') {
+                showText = '模範解答例を表示';
+                hideText = '模範解答例を非表示';
+              } else if (section === 'E') {
+                showText = '解答例を表示';
+                hideText = '解答例を非表示';
+              }
+              btn.innerText = isShowing ? hideText : showText;
+            }
+
+            // Populate or clear inputs where applicable
+            if (section === 'A') {
+              const hasParts = state.standardAnswers.A[id + '_1'] !== undefined;
+              if (hasParts) {
+                const input1 = document.getElementById(`input-A-${id}_1`);
+                const input2 = document.getElementById(`input-A-${id}_2`);
+                if (input1) {
+                  input1.value = isShowing ? state.standardAnswers.A[id + '_1'].correct[0] : '';
+                  state.standardAnswers.A[id + '_1'].value = input1.value;
+                }
+                if (input2) {
+                  input2.value = isShowing ? state.standardAnswers.A[id + '_2'].correct[0] : '';
+                  state.standardAnswers.A[id + '_2'].value = input2.value;
+                }
+              } else {
+                const input = document.getElementById(`input-A-${id}`);
+                if (input) {
+                  input.value = isShowing ? state.standardAnswers.A[id].correct[0] : '';
+                  state.standardAnswers.A[id].value = input.value;
+                }
+              }
+            } else if (section === 'B') {
+              const hasParts = state.standardAnswers.B[id + '_1'] !== undefined;
+              if (hasParts) {
+                const input1 = document.getElementById(`input-B-${id}_1`);
+                const input2 = document.getElementById(`input-B-${id}_2`);
+                if (input1) {
+                  input1.value = isShowing ? state.standardAnswers.B[id + '_1'].correct[0] : '';
+                  state.standardAnswers.B[id + '_1'].value = input1.value;
+                }
+                if (input2) {
+                  input2.value = isShowing ? state.standardAnswers.B[id + '_2'].correct[0] : '';
+                  state.standardAnswers.B[id + '_2'].value = input2.value;
+                }
+              } else {
+                const input = document.getElementById(`input-B-${id}`);
+                if (input) {
+                  input.value = isShowing ? state.standardAnswers.B[id].correct[0] : '';
+                  state.standardAnswers.B[id].value = input.value;
+                }
+              }
+            } else if (section === 'C') {
+              const hasParts = state.standardAnswers.C[id + '_1'] !== undefined;
+              if (hasParts) {
+                const input1 = document.getElementById(`input-C-${id}_1`);
+                const input2 = document.getElementById(`input-C-${id}_2`);
+                if (input1) {
+                  input1.value = isShowing ? state.standardAnswers.C[id + '_1'].correct[0] : '';
+                  state.standardAnswers.C[id + '_1'].value = input1.value;
+                }
+                if (input2) {
+                  input2.value = isShowing ? state.standardAnswers.C[id + '_2'].correct[0] : '';
+                  state.standardAnswers.C[id + '_2'].value = input2.value;
+                }
+              } else {
+                const input = document.getElementById(`input-C-${id}`);
+                if (input) {
+                  input.value = isShowing ? state.standardAnswers.C[id].correct[0] : '';
+                  state.standardAnswers.C[id].value = input.value;
+                }
+              }
+            } else if (section === 'D') {
+              if (isShowing) {
+                const workbench = document.getElementById(`workbench-D-${id}`);
+                const placeholder = document.getElementById(`placeholder-D-${id}`);
+                const pool = document.getElementById(`pool-D-${id}`);
+                if (placeholder) placeholder.classList.add('hidden');
+                if (workbench) {
+                  workbench.innerHTML = '';
+                  let remaining = state.standardAnswers.D[id].correct;
+                  const fragments = [...state.standardAnswers.D[id].words];
+                  const ordered = [];
+                  while (remaining.trim().length > 0) {
+                    let matched = false;
+                    fragments.sort((a,b) => b.length - a.length);
+                    for (let i = 0; i < fragments.length; i++) {
+                      const f = fragments[i];
+                      const cleanF = f.replace(/\s*（[^）]+）/g, '').replace(/\s*\([^)]+\)/g, '').trim();
+                      const cleanRemaining = remaining.trim();
+                      if (cleanRemaining.startsWith(cleanF)) {
+                        ordered.push(f);
+                        remaining = cleanRemaining.substring(cleanF.length);
+                        fragments.splice(i, 1);
+                        matched = true;
+                        break;
+                      }
+                    }
+                    if (!matched) {
+                      const parts = remaining.trim().split(/\s+/);
+                      ordered.push(parts[0]);
+                      remaining = remaining.trim().substring(parts[0].length);
+                    }
+                  }
+                  ordered.forEach(word => {
+                    const tag = document.createElement('span');
+                    tag.className = "px-3 py-1 bg-brand-100 dark:bg-brand-900/40 text-brand-800 dark:text-emerald-300 rounded-xl cursor-pointer transition select-none flex items-center space-x-1.5";
+                    tag.innerHTML = `<span class="font-times font-bold text-base">${word}</span><svg class="w-4 h-4 hover:text-red-550 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                    tag.addEventListener('click', () => {
+                      tag.remove();
+                      if (pool) {
+                        const btn = Array.from(pool.children).find(b => b.innerText === word);
+                        if (btn) btn.style.display = 'inline-block';
+                      }
+                      if (workbench.children.length === 0 && placeholder) {
+                        placeholder.classList.remove('hidden');
+                      }
+                      updateSortingState('D', id);
+                    });
+                    workbench.appendChild(tag);
+                  });
+                }
+                if (pool) {
+                  Array.from(pool.children).forEach(btn => {
+                    btn.style.display = 'none';
+                  });
+                }
+                updateSortingState('D', id);
+              } else {
+                clearSorting('D', id);
+              }
+            } else if (section === 'E') {
+              const input = document.getElementById(`input-E-${id}`);
+              if (input) {
+                input.value = isShowing ? state.standardAnswers.E[id].correct[0] : '';
+                state.standardAnswers.E[id].value = input.value;
+              }
+            } else if (section === 'AdvA') {
+              const isSorting = state.advancedAnswers.A[id].words !== undefined;
+              if (isSorting) {
+                if (isShowing) {
+                  const workbench = document.getElementById(`workbench-AdvA-${id}`);
+                  const placeholder = document.getElementById(`placeholder-AdvA-${id}`);
+                  const pool = document.getElementById(`pool-AdvA-${id}`);
+                  if (placeholder) placeholder.classList.add('hidden');
+                  if (workbench) {
+                    workbench.innerHTML = '';
+                    let remaining = state.advancedAnswers.A[id].correct;
+                    const fragments = [...state.advancedAnswers.A[id].words];
+                    const ordered = [];
+                    while (remaining.trim().length > 0) {
+                      let matched = false;
+                      fragments.sort((a,b) => b.length - a.length);
+                      for (let i = 0; i < fragments.length; i++) {
+                        const f = fragments[i];
+                        const cleanF = f.replace(/\s*（[^）]+）/g, '').replace(/\s*\([^)]+\)/g, '').trim();
+                        const cleanRemaining = remaining.trim();
+                        if (cleanRemaining.startsWith(cleanF)) {
+                          ordered.push(f);
+                          remaining = cleanRemaining.substring(cleanF.length);
+                          fragments.splice(i, 1);
+                          matched = true;
+                          break;
+                        }
+                      }
+                      if (!matched) {
+                        const parts = remaining.trim().split(/\s+/);
+                        ordered.push(parts[0]);
+                        remaining = remaining.trim().substring(parts[0].length);
+                      }
+                    }
+                    ordered.forEach(word => {
+                      const tag = document.createElement('span');
+                      tag.className = "px-3 py-1 bg-brand-100 dark:bg-brand-900/40 text-brand-800 dark:text-emerald-300 rounded-xl cursor-pointer transition select-none flex items-center space-x-1.5";
+                      tag.innerHTML = `<span class="font-times font-bold text-base">${word}</span><svg class="w-4 h-4 hover:text-red-550 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                      tag.addEventListener('click', () => {
+                        tag.remove();
+                        if (pool) {
+                          const btn = Array.from(pool.children).find(b => b.innerText === word);
+                          if (btn) btn.style.display = 'inline-block';
+                        }
+                        if (workbench.children.length === 0 && placeholder) {
+                          placeholder.classList.remove('hidden');
+                        }
+                        updateSortingState('AdvA', id);
+                      });
+                      workbench.appendChild(tag);
+                    });
+                  }
+                  if (pool) {
+                    Array.from(pool.children).forEach(btn => {
+                      btn.style.display = 'none';
+                    });
+                  }
+                  updateSortingState('AdvA', id);
+                } else {
+                  clearSorting('AdvA', id);
+                }
+              } else {
+                if (isShowing) {
+                  selectOption(id, state.advancedAnswers.A[id].correct);
+                } else {
+                  selectOption(id, '');
+                }
+              }
+            }
+
+            // Clear badge and voice practice if closing
+            if (!isShowing) {
+              const badge = document.getElementById(`badge-${section}-${id}`);
+              if (badge) badge.innerHTML = '';
+              const voicePractice = document.getElementById(`voice-practice-${section}-${id}`);
+              if (voicePractice) {
+                voicePractice.classList.add('hidden');
+                voicePractice.innerHTML = '';
+              }
+              // Reset result state
+              if (state.results[section] && state.results[section][id] !== undefined) {
+                delete state.results[section][id];
+              } else if (section === 'AdvA' && state.results.AdvA && state.results.AdvA[id] !== undefined) {
+                delete state.results.AdvA[id];
+              }
+            }
+
+            updateScore();
+            saveProgress();
+          }
         } catch(e) { console.error(e); }
+      }
+
+      function getFormattedAnswer(section, qId) {
+        try {
+          if (section === 'A') {
+            return state.standardAnswers.A[qId].correct.join(' / ');
+          }
+          if (section === 'B') {
+            return state.standardAnswers.B[qId].correct.join(' / ');
+          }
+          if (section === 'C') {
+            if (qId === 'q2') {
+              const ans1 = state.standardAnswers.C['q2_1'].correct.join(' / ');
+              const ans2 = state.standardAnswers.C['q2_2'].correct.join(' / ');
+              return `(1) ${ans1} &nbsp;&nbsp; (2) ${ans2}`;
+            } else {
+              return state.standardAnswers.C[qId].correct.join(' / ');
+            }
+          }
+          if (section === 'D') {
+            return state.standardAnswers.D[qId].correct;
+          }
+          if (section === 'E') {
+            return state.standardAnswers.E[qId].correct.join(' <br>または<br> ');
+          }
+          if (section === 'AdvA') {
+            const correctIdx = parseInt(state.advancedAnswers.A[qId].correct) - 1;
+            return state.advancedAnswers.A[qId].options[correctIdx];
+          }
+        } catch (e) {
+          console.error(e);
+        }
+        return '';
       }
 
       // Section Checking & Grading
@@ -1663,6 +2002,7 @@
       window.clearSorting = clearSorting;
       window.wordClick = wordClick;
       window.toggleAnswerHint = toggleAnswerHint;
+      window.getFormattedAnswer = getFormattedAnswer;
       window.selectOption = selectOption;
       window.checkAdvancedA = checkAdvancedA;
       window.checkAllStandard = checkAllStandard;
